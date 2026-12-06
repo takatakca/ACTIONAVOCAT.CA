@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { comparison, metaRobots } from "../scripts/live-fingerprint.mjs";
+import { comparison, metaRobots, xRobotsNoindex } from "../scripts/live-fingerprint.mjs";
 
 test("fingerprint requires exact bytes and expected origin/status",()=>{
   const x=Buffer.from("page");
@@ -16,4 +16,11 @@ test("robots detection handles order and missing meta",()=>{
   assert.equal(metaRobots('<meta content="index,follow" name="robots">'),
     "index,follow");
   assert.equal(metaRobots('<title>Test</title>'),"not-declared");
+});
+
+test("X-Robots-Tag noindex blocks LIVE even if HTML has no meta tag",()=>{
+  assert.equal(xRobotsNoindex("noindex, nofollow"),true);
+  assert.equal(xRobotsNoindex("googlebot: noindex"),true);
+  assert.equal(xRobotsNoindex("index,follow"),false);
+  assert.equal(xRobotsNoindex(null),false);
 });

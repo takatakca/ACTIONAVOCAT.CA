@@ -28,6 +28,10 @@ export function metaRobots(html) {
   return "not-declared";
 }
 
+export function xRobotsNoindex(value) {
+  return typeof value === "string" && /(?:^|[\s,:])noindex(?:$|[\s,;])/i.test(value);
+}
+
 export function comparison(localBytes, servedBytes, status, originMatches) {
   return { matches: status === 200 && originMatches && hash(localBytes) === hash(servedBytes),
     localSha256: hash(localBytes),
@@ -53,8 +57,9 @@ if (process.argv[1] && fileURLToPath(import.meta.url) ===
         sameOrigin,exactByteMatch:check.matches,
         localSha256:check.localSha256,servedSha256:check.servedSha256
       };
-      if(target.route === "/" && sameOrigin && response.status === 200) {
+      if (target.kind === "html" && sameOrigin && response.status === 200) {
         item.metaRobots = metaRobots(bytes.toString("utf8"));
+        item.xRobotsTagNoindex = xRobotsNoindex(response.headers.get("x-robots-tag"));
       }
       rows.push(item);
       console.log((item.exactByteMatch?"MATCH ":"DIFF  ")+item.httpStatus+" "+item.route);
@@ -103,7 +108,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) ===
   const robots=optional.find(x=>x.route==="/robots.txt");
   const manifest=optional.find(x=>x.route==="/release-manifest.json");
   output.criticalLiveSeoBlocked=
-    Boolean(home?.metaRobots?.includes("noindex")) ||
+    rows.some(row=>row.metaRobots?.includes("noindex")||row.xRobotsTagNoindex) ||
     Boolean(robots?.disallowAll) ||
     manifest?.indexable===false;
   output.productionDeployProven=output.matched>=3;
