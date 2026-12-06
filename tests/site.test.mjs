@@ -60,3 +60,15 @@ test("preview robots.txt disallows indexing by default", async () => {
   assert.match(robots, /Disallow: \/$/m);
   assert.doesNotMatch(robots, /Allow: \/$/m);
 });
+
+test("consultation preparation provides accessible, non-collecting contact options", async () => {
+  const page = await read("dist/preparer-consultation.html");
+  assert.match(page, /<h1>Préparer votre consultation\./);
+  assert.match(page, /href="tel:\+15148952000"/);
+  assert.match(page, /href="mailto:romanowskiyan@gmail\.com"/);
+  assert.match(page, /<details class="consultation-faq"><summary>/);
+  assert.match(page, /Aucun agenda de réservation/);
+  assert.match(page, /ne réserve aucun créneau/);
+  assert.doesNotMatch(page, /<form\b|<input\b|<iframe\b/i);
+  assert.match(page, /aria-current="page"/);
+});

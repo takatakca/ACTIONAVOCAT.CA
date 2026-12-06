@@ -4,3 +4,17 @@
 @media(max-width:860px){.header-inner{height:78px}.nav-toggle{display:flex}.navigation{position:absolute;top:78px;left:0;right:0;background:var(--navy2);padding:19px 28px 28px;flex-direction:column;align-items:stretch;gap:0;display:none;box-shadow:0 22px 30px #0004}.navigation.is-open{display:flex}.navigation a{padding:13px 0;border-bottom:1px solid #ffffff22}.navigation .nav-call{text-align:center;margin-top:16px}.hero-grid{grid-template-columns:1fr;min-height:0}.hero-copy{padding:75px 0 0}.hero-art{height:360px}.art-frame{height:315px;width:250px;transform:translateY(20px)}.art-monogram{font-size:11rem}.art-caption{font-size:.54rem}.hero-note{margin-top:48px}.section-head{align-items:start;flex-direction:column;gap:17px}.section-head p{max-width:530px}.services-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.approach-grid,.detail-grid,.contact-grid{grid-template-columns:1fr;gap:55px}.footer-grid{grid-template-columns:1fr 1fr}.footer-grid>div:first-child{grid-column:1 / -1}.footer-base{flex-direction:column}.footer-base span:last-child{text-align:left}.contact-banner-inner{align-items:start;flex-direction:column;gap:30px}}
 @media(max-width:540px){.shell{padding-inline:20px}.brand-symbol{width:42px;height:42px;font-size:1.7rem}.brand-copy{font-size:.81rem}.brand-copy span{font-size:.59rem}.hero-copy{padding-top:58px}.hero h1{font-size:clamp(2.9rem,12vw,4.8rem)}.hero-lead,.page-lead{font-size:1rem}.hero-actions{align-items:stretch;flex-direction:column;gap:20px}.hero-art{height:310px}.art-frame{height:275px;width:215px}.art-monogram{font-size:9rem}.services-grid{grid-template-columns:1fr}.service-card{min-height:235px}.section{padding:65px 0}.page-hero{padding:62px 0}.footer-grid{grid-template-columns:1fr;gap:26px}.footer-grid>div:first-child{grid-column:auto}.contact-panel{padding:28px}.contact-banner{padding:55px 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+
+
+/* Parcours de préparation : sans formulaire, paiement, ou agenda fictif. */
+.consultation-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.consultation-option{display:flex;flex-direction:column;align-items:flex-start;padding:34px;background:var(--cream);min-width:0}
+.consultation-option h3{margin:19px 0 10px}
+.consultation-option p{color:var(--muted);flex:1;margin-bottom:24px}
+.consultation-option .button{font-size:.85rem;text-align:center}
+.consultation-faq{border-bottom:1px solid var(--line);padding:18px 0}
+.consultation-faq summary{cursor:pointer;font-weight:700;padding:7px 24px 7px 0}
+.consultation-faq summary:focus-visible,.consultation-link:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.consultation-faq p{margin:12px 0 6px;color:var(--muted)}
+.consultation-link{color:var(--navy);font-weight:700}
+@media(max-width:860px){.consultation-options{grid-template-columns:1fr}.consultation-option{padding:30px}}

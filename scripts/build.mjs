@@ -78,7 +78,49 @@ function contactPage() {
     '<p>Préparez un bref résumé non confidentiel du domaine concerné, de l’échéance générale et du moyen de vous joindre.</p>' +
     '<p><strong>Confidentialité :</strong> n’envoyez aucun document sensible ou détail confidentiel par courriel avant qu’un canal sécurisé et un mandat approprié aient été établis.</p>' +
     '<p>Le fait de prendre contact ne garantit pas la prise en charge du dossier ni la disponibilité du cabinet.</p>' +
+    '<p><a class="consultation-link" href="/preparer-consultation">Préparer votre premier échange →</a></p>' +
     '</div></div></section>';
+}
+
+function consultationPrepPage() {
+  return '<section class="page-hero"><div class="shell narrow">' +
+    '<span class="eyebrow">Premier contact</span>' +
+    '<h1>Préparer votre consultation.</h1>' +
+    '<p class="page-lead">Un échange bien préparé commence par quelques informations simples, sans transmettre de données sensibles dans un courriel.</p></div></section>' +
+    '<section class="section section-light"><div class="shell">' +
+    '<div class="section-head"><div><span class="eyebrow dark">Choisir comment nous joindre</span><h2>Des démarches claires.</h2></div>' +
+    '<p>La disponibilité, les honoraires et les modalités de consultation sont confirmés directement par le cabinet.</p></div>' +
+    '<div class="consultation-options">' +
+    '<div class="consultation-option"><span class="service-number">01 / Téléphone</span>' +
+    '<h3>Demander une consultation</h3><p>Appelez le cabinet pour expliquer brièvement le domaine concerné et demander les modalités de rendez-vous.</p>' +
+    '<a class="button button-navy" href="tel:+15148952000">Appeler le cabinet</a></div>' +
+    '<div class="consultation-option"><span class="service-number">02 / Courriel</span>' +
+    '<h3>Prendre un premier contact</h3><p>Envoyez seulement vos coordonnées et l’objet général de votre demande; aucun récit détaillé ou pièce justificative.</p>' +
+    '<a class="button button-navy" href="mailto:romanowskiyan@gmail.com">Écrire au cabinet</a></div>' +
+    '<div class="consultation-option"><span class="service-number">03 / Modalités souhaitées</span>' +
+    '<h3>Préciser votre préférence</h3><p>Vous pouvez demander si une rencontre par téléphone, en vidéoconférence ou sur place est possible. Ces modalités ne sont pas garanties.</p>' +
+    '<a class="button button-navy" href="/contact">Voir les coordonnées</a></div>' +
+    '</div></div></section>' +
+    '<section class="section section-approach"><div class="shell narrow">' +
+    '<span class="eyebrow">Avant le rendez-vous</span><h2>Quelques étapes utiles.</h2>' +
+    '<ol class="steps">' +
+    '<li><span>01</span><div><h3>Définir le sujet</h3><p>Notez votre question principale et vos objectifs sans inscrire de données personnelles sur ce site.</p></div></li>' +
+    '<li><span>02</span><div><h3>Repérer vos échéances</h3><p>Si un délai vous préoccupe, signalez-le directement au cabinet. Ce site ne calcule aucun délai juridique.</p></div></li>' +
+    '<li><span>03</span><div><h3>Conserver vos documents</h3><p>Préparez-les pour votre usage, sans les envoyer par courriel non sécurisé. Demandez au cabinet un canal de transmission approprié.</p></div></li>' +
+    '</ol></div></section>' +
+    '<section class="section section-light"><div class="shell narrow legal-content">' +
+    '<span class="eyebrow dark">Questions pratiques</span><h2>Avant de nous contacter</h2>' +
+    '<details class="consultation-faq"><summary>Peut-on réserver directement sur le site?</summary>' +
+    '<p>Non. Aucun agenda de réservation n’est connecté à ce site. Appelez ou écrivez au cabinet pour connaître ses disponibilités réelles.</p></details>' +
+    '<details class="consultation-faq"><summary>La consultation est-elle offerte par vidéo ou sur place?</summary>' +
+    '<p>Le choix du mode de rencontre dépend des possibilités du cabinet et du dossier; veuillez vérifier directement auprès de lui.</p></details>' +
+    '<details class="consultation-faq"><summary>Faut-il transmettre des documents avant le premier échange?</summary>' +
+    '<p>Ne transmettez pas de pièces sensibles par courriel non sécurisé. Demandez quel canal est autorisé avant tout envoi.</p></details>' +
+    '<details class="consultation-faq"><summary>Combien coûte une consultation?</summary>' +
+    '<p>Les honoraires et conditions dépendent du mandat convenu. Aucune consultation gratuite ou tarif fixe n’est annoncé ici.</p></details>' +
+    '<p class="legal-note">Cette page donne des indications générales de préparation. Elle ne constitue pas un avis juridique, ne réserve aucun créneau et ne crée pas de relation avocat-client.</p>' +
+    '</div></section>' +
+    contactBanner();
 }
 
 function privacyPage() {
@@ -96,6 +138,7 @@ function privacyPage() {
 function renderContent(page) {
   if (page.kind === "home") return homePage();
   if (page.kind === "contact") return contactPage();
+  if (page.kind === "consultation-prep") return consultationPrepPage();
   if (page.kind === "privacy") return privacyPage();
   return servicePage(page);
 }
@@ -121,6 +164,7 @@ function render(page) {
     .replaceAll("{{ASSETS}}", assets)
     .replaceAll("{{HOME_CURRENT}}", !slug ? 'aria-current="page"' : "")
     .replaceAll("{{CONTACT_CURRENT}}", slug === "contact" ? 'aria-current="page"' : "")
+    .replaceAll("{{PREP_CURRENT}}", slug === "preparer-consultation" ? 'aria-current="page"' : "")
     .replaceAll("{{CONTENT}}", renderContent(page))
     .replaceAll("{{YEAR}}", String(new Date().getFullYear()));
 }

@@ -83,6 +83,12 @@ export const pages = [
     description: service.title + " : " + service.lead
   })),
   {
+    slug: "preparer-consultation",
+    kind: "consultation-prep",
+    title: "Préparer votre première consultation | ROMANOWSKI AVOCATS",
+    description: "Comment préparer un premier échange juridique en toute confidentialité, quels renseignements partager et comment contacter le cabinet."
+  },
+  {
     slug: "contact",
     kind: "contact",
     title: "Contacter le cabinet | ROMANOWSKI AVOCATS",
