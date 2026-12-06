@@ -1,5 +1,12 @@
 name: ActionAvocat — surveillance publique
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/audit-live.mjs'
+      - 'scripts/live-probes.mjs'
+      - 'src/content.mjs'
+      - '.github/workflows/live-watch.yml'
   schedule:
     - cron: '25 13 * * *'
   workflow_dispatch:
@@ -8,11 +15,19 @@ permissions:
 jobs:
   verify-public-routes:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Vérifier le site actif sans le modifier
+      - name: Vérifier les routes et variantes sans modification
         run: npm run audit:live
+      - name: Sauvegarder le diagnostic même en cas d'échec
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: actionavocat-live-diagnostics
+          path: reports/live-watch.json
+          retention-days: 14
+          if-no-files-found: warn
