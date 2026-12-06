@@ -2,7 +2,7 @@
 // No network requests and no filesystem scans; reports contain only known URLs.
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { productionRoutes } from "../src/content.mjs";
 
 const output = fileURLToPath(new URL("../reports/", import.meta.url));
@@ -45,6 +45,7 @@ export function triage(live, exported) {
     routes: rows
   };
 }
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
 const live=await loadJson(livePath);
 if (!live) {
   console.error("Aucun rapport live lisible. Utiliser l'artefact GitHub Actions live-watch.json.");
@@ -58,4 +59,6 @@ if (!live) {
     "; aucune modification de production.");
   for(const x of result.routes.filter(r=>!r.liveOk))console.log(x.path+" | "+x.nextStep);
   if (result.liveFailures) process.exitCode=1;
+}
+
 }
