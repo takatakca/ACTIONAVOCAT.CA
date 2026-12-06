@@ -19,12 +19,15 @@ const targets = [
 ];
 const hash = bytes => createHash("sha256").update(bytes).digest("hex");
 export function metaRobots(html) {
-  // Handles quoted attribute values in either order; avoids any HTML copying.
-  const tag = html.match(/<meta\b[^>]*\bname\s*=\s*["']robots["'][^>]*>/i) ||
-              html.match(/<meta\b[^>]*\bcontent\s*=\s*["'][^"']*noindex[^"']*["'][^>]*\bname\s*=\s*["']robots["'][^>]*>/i);
-  const content = tag?.[0].match(/\bcontent\s*=\s*["']([^"']+)["']/i);
-  return content ? content[1].toLowerCase() : "not-declared";
+  // Inspect only meta tags; attribute order does not matter.
+  for (const tag of html.match(/<meta\b[^>]*>/gi) || []) {
+    if (!/\bname\s*=\s*["']robots["']/i.test(tag)) continue;
+    const content=tag.match(/\bcontent\s*=\s*["']([^"']+)["']/i);
+    if(content) return content[1].toLowerCase();
+  }
+  return "not-declared";
 }
+
 export function comparison(localBytes, servedBytes, status, originMatches) {
   return { matches: status === 200 && originMatches && hash(localBytes) === hash(servedBytes),
     localSha256: hash(localBytes),
