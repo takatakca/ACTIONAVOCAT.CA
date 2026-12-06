@@ -10,7 +10,8 @@
     "dev": "node scripts/serve.mjs",
     "audit:live": "node scripts/audit-live.mjs",
     "preflight": "node scripts/preflight.mjs",
-    "inventory:public": "node scripts/inventory-public.mjs"
+    "inventory:public": "node scripts/inventory-public.mjs",
+    "audit:export": "node scripts/audit-export.mjs"
   },
   "engines": {
     "node": ">=20"
