@@ -1,3 +1,76 @@
+# Relève prioritaire — 2026-12-05 (America/Toronto)
+
+## Dépôt et dernier état vérifié
+
+- Dépôt : `takatakca/ACTIONAVOCAT.CA`
+- Branche : `main` (publication du code autorisée dans ce dépôt).
+- HEAD à la reprise : `a5b188692819ef13c5c22e673b509d29ae3e153f`.
+- Dernier commit de code poussé et CI réussie :
+  `bfb7bda3150c07b789ca7bde31491b25e5983e4c`
+  ([run 47594137254](https://github.com/takatakca/ACTIONAVOCAT.CA/actions/runs/47594137254)).
+- Un commit documentaire postérieur à `bfb7bda` contient cette relève ;
+  consulter le SHA exact de `main` sur GitHub avant tout nouveau changement.
+- Aucune PR ouverte et aucune issue ouverte au début de cette session ;
+  création depuis de [l'issue #3](https://github.com/takatakca/ACTIONAVOCAT.CA/issues/3).
+
+## Dernière tâche terminée
+
+Investigation de la **régression de production depuis le 25 novembre**.
+Le 24 novembre, 17/17 URLs fonctionnaient. Le 5 décembre, 13 sont HTTP 404
+et 4 HTML HTTP 200. Toutes les variantes `.html` et `/index.html` des
+13 échecs ont également échoué. Le résultat est consigné dans l'artefact
+`actionavocat-live-diagnostics` du
+[run 47594053696](https://github.com/takatakca/ACTIONAVOCAT.CA/actions/runs/47594053696).
+
+Développement effectué :
+- `scripts/live-probes.mjs` (variantes d'URL et masquage des chemins).
+- `scripts/audit-live.mjs` (diagnostic et rapport JSON, aucun accès privé).
+- `.github/workflows/live-watch.yml` (rapport conservé même en échec).
+- `tests/live-probes.test.mjs` (couverture des cas 404 et de confidentialité).
+- `scripts/audit-export.mjs` (contrôle d'une copie locale du document root,
+  sans lecture du contenu juridique ou des fichiers privés).
+- `tests/export-audit.test.mjs` (export fictif et refus des liens symboliques).
+- `package.json` (commande `audit:export`).
+- `docs/PROJECT_STATUS.md`, `docs/TASK_QUEUE.md`, `docs/DEPLOYMENT.md`,
+  `docs/DECISIONS.md`, `docs/AGENT_HANDOFF.md`, ce runbook.
+
+## Vérifications réellement exécutées
+
+- GitHub `main`, arborescence, PRs, issues et workflows consultés.
+- Logs du 24 novembre (17/17 200) et du 5 décembre (4/17 200) comparés.
+- Pipeline build/test complet du dernier commit de code :
+  succès, [run 47594137254](https://github.com/takatakca/ACTIONAVOCAT.CA/actions/runs/47594137254).
+- Surveillance avec variantes : exécutée, résultat **échec de santé réel**
+  (13 HTTP 404, zéro variante disponible).
+- Données Google Drive vérifiées : un plan d'hébergement daté du 4 novembre
+  place actionavocat sur MochaHost. Un dossier nommé Romanowski trouvé dans
+  Drive contient des documents relatifs à une affaire juridique, **pas une
+  sauvegarde du site**. Ne pas confondre ces documents sensibles avec les
+  fichiers publics à migrer.
+
+## Travail en cours / prochaine action exacte
+
+**P0 : restaurer les 13 URL historiques** à partir du vrai serveur
+MochaHost/cPanel. Fournir une sauvegarde complète hors GitHub et effectuer
+un essai de restauration sur copie, puis exécuter le contrôle local
+`npm run audit:export -- /chemin/vers/export`. Comparer la sortie aux
+fichiers du 24 novembre. Réparer la configuration réelle ou restaurer les
+fichiers sans écraser `/admin`, `/apps` et `.htaccess`.
+
+## Déploiement réel et accès nécessaires
+
+- **GitHub `main` mis à jour ; site existant non déployé depuis ce dépôt.**
+- Les prévisualisations restent `noindex`, le `preflight` de migration
+  bloque encore la sortie en production.
+- Compte cPanel, document root, accès à la configuration Apache et
+  sauvegarde/restauration confirmée manquent dans cette session.
+- N'ajouter aucun secret ni aucun document client au dépôt GitHub public.
+- Le P0 n'est pas corrigé ; les erreurs répétées de surveillance sont
+  attendues tant que les fichiers/configuration ne sont pas restaurés.
+
+---
+
+
 # AGENT_HANDOFF — ACTIONAVOCAT.CA
 
 ## Revue séquentielle — 7 novembre 2026, signée Codex

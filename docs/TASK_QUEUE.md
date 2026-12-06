@@ -1,3 +1,39 @@
+# P0 actif — régression des pages historiques, 5 décembre 2026
+
+Ticket : https://github.com/takatakca/ACTIONAVOCAT.CA/issues/3
+
+- [x] Comparer les surveillances du 24 novembre et du 5 décembre.
+- [x] Vérifier 17 routes publiques ; constater 13 HTTP 404 depuis le 25 novembre.
+- [x] Tester automatiquement les variantes `.html` et `/index.html` :
+      aucune des 13 routes n'est rétablie.
+- [x] Générer `reports/live-watch.json` même lors d'un échec, sans
+      collecter les contenus HTML ni accéder à `/admin` et `/apps`.
+- [x] Créer et vérifier un audit local non destructif des exports cPanel.
+- [ ] Identifier le compte MochaHost/cPanel **effectivement actif** et
+      son document root. Le plan du 4 novembre disait « MochaHost »,
+      sans fournir d'accès actuel vérifié.
+- [ ] Exporter et sauvegarder les vrais fichiers du site, les médias et
+      le `.htaccess` ; garder secrets et documents client HORS GitHub.
+- [ ] Exécuter sur une copie locale
+      `npm run audit:export -- /chemin/vers/document-root-exporte`.
+- [ ] Comparer la structure de l'export aux 13 routes 404 et à une
+      sauvegarde du 24 novembre ou antérieure.
+- [ ] Envisager une correction `.htaccess` uniquement si les fichiers sont
+      présents et la configuration originale est vérifiée ; autrement
+      restaurer les fichiers historiques depuis une sauvegarde approuvée.
+- [ ] Tester en staging, puis restaurer les URL manquantes par une opération
+      réversible ; préserver `/admin`, `/apps`, BasicAuth et Passenger.
+- [ ] Faire repasser les 17 URL en 200 avec un contenu correct ; confirmer
+      absence de données internes exposées et valider la restauration.
+- [ ] Préserver les anciennes pages SEO, revoir les contenus juridiques
+      et compléter ensuite le contrôle `preflight` du candidat GitHub.
+
+**Première action réellement bloquée : disposer de l'export de production
+et d'une sauvegarde restaurable du bon compte cPanel.**
+
+---
+
+
 # TASK_QUEUE — ACTIONAVOCAT.CA
 
 ## P0 — blocages de production

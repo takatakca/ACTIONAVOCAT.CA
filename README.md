@@ -1,3 +1,12 @@
+> **Incident P0, 5 décembre 2026 :** 13 URLs historiques retournent HTTP
+> 404 depuis le 25 novembre. La CI du candidat est distincte de la santé du
+> site public. Voir [l'issue #3](https://github.com/takatakca/ACTIONAVOCAT.CA/issues/3)
+> et [la procédure cPanel](docs/CPANEL_RECOVERY.md).
+>
+> Audit non destructif d'un export cPanel : `npm run audit:export -- /chemin/vers/export`.
+> **Ne pas remplacer** le document root historique avec `dist/`.
+
+
 # ACTIONAVOCAT.CA — ROMANOWSKI AVOCATS
 
 **État au 14 octobre 2026 : reprise de contrôle du code source (candidat de migration).**

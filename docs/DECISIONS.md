@@ -1,3 +1,23 @@
+## 2026-12-05 — Incident réel : les pages profondes du site historique répondent HTTP 404
+
+Une surveillance a réussi les 17 URLs le 24 novembre puis constate
+13 HTTP 404 à partir du 25 novembre, jusqu'au 5 décembre. Le site
+reste partiellement accessible. Les variantes `.html` et
+`/index.html` ne rétablissent aucune des pages en erreur.
+Hypothèses restantes (non confirmées) : document root incorrect,
+fichiers déplacés/absents, modification des règles Apache ou publication
+partielle. Ne pas déclarer la cause ni la résolution sans lire le
+serveur réellement actif.
+
+Décision : enregistrer [l'incident #3](https://github.com/takatakca/ACTIONAVOCAT.CA/issues/3),
+conserver les échecs des sondes (CI rouge voulue quand 404), et créer
+une analyse locale des fichiers de production exportés, sans lire les
+données privées et sans auto-déploiement. Le site existant et
+`/admin` / `/apps` doivent rester préservés. Le dossier Drive
+« Romanowski_2026-10-29 » contient des documents d'une affaire
+juridique, pas les sources du site : ne jamais les publier dans GitHub.
+
+
 # DECISIONS — journal technique
 
 ## 2026-10-14 — Ne pas écraser le site existant

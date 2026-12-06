@@ -1,3 +1,50 @@
+# Procédure de reprise après régression 404 — 5 décembre 2026
+
+**Attention :** GitHub contient une candidate statique de 9 pages,
+mais actionavocat.ca possède un site historique distinct sur l'hébergement
+MochaHost (selon le plan d'hébergement daté du 4 novembre). Ne jamais
+uploader le dossier `dist/` du candidat pour réparer les 13 URLs disparues.
+
+### Première vérification sur le serveur existant
+
+1. Confirmer le compte cPanel et le Document Root réel de
+   `actionavocat.ca` dans Domains → Manage et sa correspondance DNS.
+2. Créer une sauvegarde complète dans un emplacement privé, hors dépôt,
+   comprenant le `.htaccess`, les pages, médias et configurations
+   nécessaires. Ne pas envoyer ni communiquer les mots de passe.
+3. Confirmer que la sauvegarde peut être restaurée sur une copie isolée.
+4. Comparer la présence des pages avant et après le 24 novembre. En
+   particulier : `service/droit-civil/mise-en-demeure.html`,
+   `service/droit-travail.html`, `services.html`.
+5. Sur une copie locale du seul document root public, lancer
+   `npm run audit:export -- /chemin/vers/export`. Ce script ne traverse
+   pas les fichiers privés; il rapporte seulement si les chemins attendus
+   sont présents, sans sauvegarder le chemin source dans le rapport.
+6. Contrôler la configuration Apache et la priorité entre fichiers
+   `.html` et répertoires homonymes ; ne pas remplacer le `.htaccess`
+   existant ni modifier BasicAuth ou Passenger sans audit.
+7. Si la source HTML manque, restaurer depuis **une sauvegarde du site
+   historique**, puis vérifier les textes et les médias.
+8. Si les fichiers existent mais les routes continuent de répondre 404,
+   comparer le `.htaccess` historique avec la configuration active et
+   faire le test sur copie avant toute correction réversible.
+9. Mesurer le succès par l'absence de régression sur toutes les 17 URLs,
+   y compris les 13 en panne. Tester les autres routes du sitemap et
+   préserver les accès `/admin` et `/apps`.
+
+### Ce qui a été prouvé
+
+- Surveillance du 24 novembre : 17/17 OK.
+- Surveillance du 5 décembre : 4/17 OK et 13 HTTP 404.
+- Variantes publiques `.html` et `/index.html` : 0/13 fonctionnelle.
+- La CI GitHub est verte sur les contrôles du candidat, mais **le serveur
+  de production n'a pas été modifié**. Le problème n'est pas résolu.
+
+Ticket : https://github.com/takatakca/ACTIONAVOCAT.CA/issues/3
+
+---
+
+
 # DEPLOYMENT — ACTIONAVOCAT.CA
 
 ## Situation au 16 octobre 2026

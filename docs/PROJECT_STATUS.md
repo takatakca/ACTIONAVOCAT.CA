@@ -1,3 +1,35 @@
+# Mise à jour P0 — 2026-12-05 (America/Toronto)
+
+Le site historique **actionavocat.ca** est toujours accessible sur certaines
+routes, mais les résultats de surveillance se sont dégradés depuis le
+**25 novembre 2026**.
+
+| Observation | Preuve |
+| --- | --- |
+| Dernier passage de 17/17 URL en HTTP 200 | [24 novembre, run 45507159034](https://github.com/takatakca/ACTIONAVOCAT.CA/actions/runs/45507159034) |
+| Dernier contrôle du code de surveillance | [run 47594053744 — CI verte](https://github.com/takatakca/ACTIONAVOCAT.CA/actions/runs/47594053744) |
+| Contrôle HTTP avec variantes, 5 décembre | [run 47594053696 — 4 OK, 13 HTTP 404](https://github.com/takatakca/ACTIONAVOCAT.CA/actions/runs/47594053696) |
+| `.html` ou `/index.html` rétablit une route en panne | **0/13**, constaté par les sondes publiques |
+| Script de diagnostic d'export cPanel | `npm run audit:export -- /chemin/vers/export` |
+| CI du script de diagnostic | [run 47594137254 — succès](https://github.com/takatakca/ACTIONAVOCAT.CA/actions/runs/47594137254) |
+| GitHub HEAD examiné avant corrections | `a5b188692819ef13c5c22e673b509d29ae3e153f` |
+| Dernier commit de code validé avant documentation | `bfb7bda3150c07b789ca7bde31491b25e5983e4c` |
+| Ticket incident | [#3 — incident 404](https://github.com/takatakca/ACTIONAVOCAT.CA/issues/3) |
+| Déploiement du nouveau candidat sur le domaine | **Non** ; la production historique n'a pas été modifiée |
+
+La source GitHub est toujours un **candidat statique partiel de neuf pages**,
+pas une copie authentifiée du site MochaHost. La disparition des routes
+n'est pas résolue par une compilation verte. Le plan d'hébergement TAKATAK
+du **4 novembre 2026** indique qu'actionavocat reste sur MochaHost ; il
+ne prouve pas l'état de la configuration du compte aujourd'hui.
+
+Il faut identifier le document root réellement servi, retrouver les fichiers
+et `.htaccess` existants, prendre une sauvegarde et valider une restauration
+sans toucher à `/admin`, `/apps` ou aux données des clients.
+
+---
+
+
 # PROJECT_STATUS — ACTIONAVOCAT.CA
 
 Actualisation : **2026-10-16**, America/Toronto.

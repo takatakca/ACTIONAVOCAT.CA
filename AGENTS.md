@@ -1,3 +1,17 @@
+## ALERTE P0 — 2026-12-05
+
+Les 13 pages juridiques historiques ont commencé à retourner HTTP 404
+à partir du 25 novembre (17/17 URLs OK le 24 novembre). Le diagnostic
+sur les variantes .html et /index.html échoue aussi. Lire
+docs/AGENT_HANDOFF.md et docs/CPANEL_RECOVERY.md avant tout travail.
+Ticket : https://github.com/takatakca/ACTIONAVOCAT.CA/issues/3
+
+Une CI rouge pour live-watch signale de vrais échecs HTTP : NE PAS
+désactiver ces alertes pour obtenir artificiellement du vert. Le
+recovery exige l'accès au vrai serveur, sans écraser le site historique.
+
+---
+
 # AGENTS — ACTIONAVOCAT.CA
 
 ## Démarrage obligatoire
