@@ -1,0 +1,31 @@
+name: ActionAvocat — empreintes LIVE (lecture seule)
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/live-fingerprint.mjs'
+      - '.github/workflows/live-fingerprint.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  live-fingerprint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Construire les fichiers de référence sans publication
+        run: npm run build
+      - name: Comparer les empreintes SHA-256 des pages LIVE en lecture seule
+        run: node scripts/live-fingerprint.mjs
+      - name: Conserver le rapport sans corps HTML
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: actionavocat-live-fingerprint
+          path: reports/live-fingerprint.json
+          if-no-files-found: warn
+          retention-days: 14

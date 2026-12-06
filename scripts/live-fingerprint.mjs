@@ -1,0 +1,104 @@
+// Compare exact bytes on the LIVE public website with the local GitHub build.
+// Read-only. Never queries private/admin URLs, uploads files, or stores HTML bodies.
+import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { createHash } from "node:crypto";
+import { fileURLToPath } from "node:url";
+import { join } from "node:path";
+
+const origin = "https://actionavocat.ca";
+const dir = fileURLToPath(new URL("../dist/", import.meta.url));
+const reports = fileURLToPath(new URL("../reports/", import.meta.url));
+const targets = [
+  {route:"/",file:"index.html",kind:"html"},
+  {route:"/service/droit-civil",file:"service/droit-civil.html",kind:"html"},
+  {route:"/service/droit-affaires",file:"service/droit-affaires.html",kind:"html"},
+  {route:"/service/litige-assurance",file:"service/litige-assurance.html",kind:"html"},
+  {route:"/contact",file:"contact.html",kind:"html"},
+  {route:"/assets/style.css",file:"assets/style.css",kind:"asset"},
+  {route:"/assets/app.js",file:"assets/app.js",kind:"asset"}
+];
+const hash = bytes => createHash("sha256").update(bytes).digest("hex");
+export function metaRobots(html) {
+  // Handles quoted attribute values in either order; avoids any HTML copying.
+  const tag = html.match(/<meta\b[^>]*\bname\s*=\s*["']robots["'][^>]*>/i) ||
+              html.match(/<meta\b[^>]*\bcontent\s*=\s*["'][^"']*noindex[^"']*["'][^>]*\bname\s*=\s*["']robots["'][^>]*>/i);
+  const content = tag?.[0].match(/\bcontent\s*=\s*["']([^"']+)["']/i);
+  return content ? content[1].toLowerCase() : "not-declared";
+}
+export function comparison(localBytes, servedBytes, status, originMatches) {
+  return { matches: status === 200 && originMatches && hash(localBytes) === hash(servedBytes),
+    localSha256: hash(localBytes),
+    servedSha256: status === 200 && originMatches ? hash(servedBytes) : null };
+}
+if (process.argv[1] && fileURLToPath(import.meta.url) ===
+    (await import("node:path")).resolve(process.argv[1])) {
+  const rows = [];
+  for (const target of targets) {
+    const local = await readFile(join(dir,target.file));
+    try {
+      const response = await fetch(origin + target.route, {
+        method:"GET", redirect:"follow",
+        headers:{"User-Agent":"ActionAvocat-LiveFingerprint/1.0"},
+        signal: AbortSignal.timeout(12000)
+      });
+      const final = new URL(response.url);
+      const sameOrigin = final.origin === origin;
+      const bytes = Buffer.from(await response.arrayBuffer());
+      const check = comparison(local,bytes,response.status,sameOrigin);
+      const item = {
+        route:target.route,kind:target.kind,httpStatus:response.status,
+        sameOrigin,exactByteMatch:check.matches,
+        localSha256:check.localSha256,servedSha256:check.servedSha256
+      };
+      if(target.route === "/" && sameOrigin && response.status === 200) {
+        item.metaRobots = metaRobots(bytes.toString("utf8"));
+      }
+      rows.push(item);
+      console.log((item.exactByteMatch?"MATCH ":"DIFF  ")+item.httpStatus+" "+item.route);
+    } catch(error) {
+      rows.push({route:target.route,kind:target.kind,
+        httpStatus:null,exactByteMatch:false,error:error.name||"NetworkError"});
+      console.log("ERROR "+target.route+" "+(error.name||"NetworkError"));
+    }
+  }
+  const optional = [];
+  for (const route of ["/robots.txt","/release-manifest.json"]) {
+    try {
+      const response = await fetch(origin+route, {
+        method:"GET",redirect:"follow",signal:AbortSignal.timeout(12000),
+        headers:{"User-Agent":"ActionAvocat-LiveFingerprint/1.0"}
+      });
+      const sameOrigin = new URL(response.url).origin === origin;
+      const row={route,httpStatus:response.status,sameOrigin};
+      if(sameOrigin && response.ok) {
+        const body=await response.text();
+        if(route==="/robots.txt")row.disallowAll=/^\s*Disallow:\s*\/\s*$/im.test(body);
+        if(route==="/release-manifest.json") {
+          try {
+            const parsed=JSON.parse(body);
+            row.buildSha=/^[a-f0-9]{40}$/.test(parsed.sourceSha||"")?
+              parsed.sourceSha:null;
+            row.indexable=typeof parsed.indexable==="boolean"?parsed.indexable:null;
+          } catch {row.validJson=false;}
+        }
+      }
+      optional.push(row);
+    } catch(error){optional.push({route,error:error.name||"NetworkError"});}
+  }
+  const output={
+    inspectedAt:new Date().toISOString(),origin,
+    localBuildSha:process.env.GITHUB_SHA||"local",
+    httpReadOnly:true,productionModified:false,
+    matched:rows.filter(x=>x.exactByteMatch).length,
+    checked:rows.length,
+    evidenceStrength:rows.filter(x=>x.exactByteMatch).length>=3?
+      "strong-same-static-build-bytes":"unconfirmed",
+    rows,optional
+  };
+  await mkdir(reports,{recursive:true});
+  await writeFile(join(reports,"live-fingerprint.json"),
+    JSON.stringify(output,null,2)+"\n");
+  console.log("LIVE exact byte matches: "+output.matched+"/"+output.checked+
+    " ; evidence: "+output.evidenceStrength);
+  console.log("Output: reports/live-fingerprint.json (no HTML bodies or credentials).");
+}
