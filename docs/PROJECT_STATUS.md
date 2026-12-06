@@ -1,3 +1,32 @@
+## PRIORITÉ LIVE — 5 décembre 2026, 23 h HNE
+
+**Découverte vérifiée :** le site LIVE sert exactement le candidat statique
+de ce dépôt sur les 7 fichiers contrôlés : accueil, droit civil, droit des
+affaires, litiges en assurance, contact, style CSS et JavaScript.
+Les 7 empreintes SHA-256 sont identiques. [Preuve du run](https://github.com/takatakca/ACTIONAVOCAT.CA/actions/runs/47609845236).
+
+Le LIVE affiche les directives SEO noindex,nofollow,noarchive dans son
+accueil; robots.txt contient Disallow: / ; release-manifest.json indique
+indexable=false. Ce n'est pas une inférence visuelle : ces valeurs ont été
+lues par l'audit GitHub Actions depuis actionavocat.ca.
+
+Les 13 routes historiques sur 17 continuent de répondre HTTP 404.
+La nouvelle candidate a donc été servie en production, contrairement à
+l'ancien énoncé « candidate jamais déployée ». Son origine, son auteur et
+son mécanisme de déploiement restent **inconnus** : aucun workflow du
+dépôt n'écrit sur cPanel.
+
+Le workflow d'empreintes doit dorénavant échouer tant que le LIVE bloque
+les robots, sans dissimuler les preuves. La CI code distincte est verte.
+[Issue de restauration](https://github.com/takatakca/ACTIONAVOCAT.CA/issues/3).
+
+**Blocage de production :** confirmer le document root et retrouver la
+copie d'avant le 25 novembre, y compris les anciennes pages et les
+applications protégées. Aucun accès cPanel confirmé. Aucune mutation de
+l'hébergement faite pendant cette session.
+
+---
+
 # Mise à jour P0 — 2026-12-05 (America/Toronto)
 
 Le site historique **actionavocat.ca** est toujours accessible sur certaines

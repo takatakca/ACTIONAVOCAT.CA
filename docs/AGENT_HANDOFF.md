@@ -1,3 +1,56 @@
+## HANDOFF CRITIQUE — 5 décembre 2026, 23 h HNE
+
+Référentiel : takatakca/ACTIONAVOCAT.CA, branche main.
+HEAD initial vérifié : 58742e5b9ca307b22aca1228bec28c13433ea208.
+PR ouvertes : 0 ; incident P0 #3 toujours ouvert.
+
+**Dernière tâche terminée :** démontrer que 7 fichiers LIVE sur 7 sont
+byte-identiques au candidat statique GitHub. Vérifier que l'accueil
+publie noindex,nofollow,noarchive, que robots.txt contient Disallow: /,
+et que le manifeste est indexable=false. Preuve de surveillance :
+https://github.com/takatakca/ACTIONAVOCAT.CA/actions/runs/47609845236. Le run suivant du contrôle SEO a volontairement échoué
+sur le blocage réel de l'indexation. Le build et les tests restent verts.
+
+**Commits de code de cette session :**
+- 603be6d35ba91230df8ba3058d416001ec70ea2a : audit export + triage ;
+- 8591b5a20eae4ecbac37e6a84cd2ec248ae5c3a5 : correction import-safe ;
+- c63dba64c38f2925c2a4bd5a0f32295011f78b3d : empreintes LIVE ;
+- 8a8866371489492763d24c2515faffab1173f03e : robots meta ;
+- 6f5b09a0746d6da071366fe1082500cc00c7498d : alerte SEO bloquante.
+Cette note est elle-même poussée dans un commit ultérieur : vérifier le
+SHA exact de main après publication.
+
+**Fichiers de code modifiés :** scripts/audit-export.mjs,
+tests/export-audit.test.mjs, scripts/triage-live.mjs,
+tests/triage-live.test.mjs, scripts/live-fingerprint.mjs,
+tests/live-fingerprint.test.mjs, package.json,
+.github/workflows/live-fingerprint.yml, README.md.
+Docs modifiés : PROJECT_STATUS, TASK_QUEUE, AGENT_HANDOFF,
+DEPLOYMENT, DECISIONS, CPANEL_RECOVERY.
+
+**Tâche active et blocages :** retrouver le document root réellement servi,
+le .htaccess historique, la source des pages d'avant le 25 novembre et une
+sauvegarde restaurable. Les 13 anciennes routes sur 17 restent en 404.
+Le plan Drive du 4 novembre place actionavocat sur MochaHost, mais aucun
+accès cPanel ou sauvegarde du site n'est disponible dans cette session.
+Un dossier juridique Romanowski trouvé dans Drive n'est pas la source du site.
+
+**Statut de publication :** la version statique candidate est bel et bien
+servie en LIVE (7/7 empreintes), mais aucun des commits de cette session
+n'a été déployé sur cPanel. Le mécanisme historique de mise en ligne est
+inconnu. Ne pas remplacer dist/ : cela reproduirait les erreurs et noindex.
+
+**Prochaine action exacte :** compte cPanel et document root, sauvegarde
+privée d'avant le 25 novembre, audit:export sur copie puis triage:live,
+préparation d'une restauration LIVE réversible autorisée, préservation
+de /admin, /apps et médias. Ne pas publier sur staging.
+
+**Règles nouvelles :** aucun achat, aucun envoi externe sans oui de Matt
+par item, LIVE seulement. Les vérifications et commits internes au dépôt
+ne constituent pas des autorisations de mutation de l'hébergement.
+
+---
+
 # Relève prioritaire — 2026-12-05 (America/Toronto)
 
 ## Dépôt et dernier état vérifié

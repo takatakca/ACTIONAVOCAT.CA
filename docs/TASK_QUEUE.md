@@ -1,3 +1,31 @@
+## P0 — anomalie LIVE confirmée le 5 décembre 2026
+
+- [x] Comparer octet pour octet 7 ressources LIVE avec le build Github :
+      7/7 SHA-256 identiques. Preuve : https://github.com/takatakca/ACTIONAVOCAT.CA/actions/runs/47609845236.
+- [x] Confirmer que l'accueil LIVE est noindex, que robots.txt interdit
+      les robots, et que le manifeste LIVE est indexable=false.
+- [x] Corriger l'audit d'export pour distinguer un vrai fichier d'un dossier,
+      ajouter un triage croisé des rapports, et conserver des tests verts.
+- [x] Faire échouer le contrôle LIVE SEO sur ces blocages, sans masquer
+      la réussite de la compilation du code.
+- [ ] Trouver quel compte et quel document root MochaHost/cPanel servent
+      le candidat GitHub. Ne pas attribuer un déploiement à un agent sans logs.
+- [ ] Retrouver l'ancien site : HTML complet, médias, .htaccess, /admin
+      BasicAuth, /apps Passenger; obtenir une sauvegarde restaurable d'avant
+      le 25 novembre et vérifier le retour arrière.
+- [ ] À partir d'une copie privée locale, auditer l'arborescence et la parité
+      des anciennes URLs avec les scripts déjà développés.
+- [ ] Sur LIVE uniquement et après autorisations requises, restaurer les
+      pages manquantes et enlever les blocages d'indexation quand le
+      contenu complet et approuvé est servi.
+- [ ] Confirmer 17/17 URLs HTTP 200, SEO indexable, document root correct,
+      et aucune régression sur les dépendances privées.
+
+**Règles Matt :** aucun achat et aucun envoi externe sans son oui par item.
+Aucun site de staging publié. Ne pas redéployer dist/ actuel.
+
+---
+
 # P0 actif — régression des pages historiques, 5 décembre 2026
 
 Ticket : https://github.com/takatakca/ACTIONAVOCAT.CA/issues/3

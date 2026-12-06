@@ -1,3 +1,20 @@
+## 2026-12-05 — Empreintes LIVE : candidat incomplet publié
+
+Le contrôle https://github.com/takatakca/ACTIONAVOCAT.CA/actions/runs/47609845236 prouve que 7 ressources
+servies sur le domaine sont byte-identiques à celles du build GitHub.
+En plus, le site LIVE est noindex (accueil + robots.txt) et le
+manifeste donne indexable=false. Cela contredit les anciennes mentions
+affirmant que le candidat n'a jamais été mis en LIVE : il y est bien.
+Aucune preuve n'attribue le déploiement à GitHub Actions ou à une personne.
+
+Décision : traiter l'incident #3 comme une publication du candidat
+incomplet, conserver l'alerte SEO rouge tant que l'indexation est bloquée,
+retrouver les fichiers complets d'avant la régression, et éviter tout
+remplacement destructif. Pour les opérations externes : oui de Matt par
+item; aucun achat ni message sortant, LIVE seulement.
+
+---
+
 ## 2026-12-05 — Incident réel : les pages profondes du site historique répondent HTTP 404
 
 Une surveillance a réussi les 17 URLs le 24 novembre puis constate

@@ -1,3 +1,25 @@
+## CHANGEMENT DE DIAGNOSTIC — LIVE, 5 décembre 2026
+
+Le domaine LIVE sert le candidat statique de neuf pages, attesté par
+7/7 empreintes SHA-256 identiques avec le build actuel (voir https://github.com/takatakca/ACTIONAVOCAT.CA/actions/runs/47609845236).
+La version actuellement servie a noindex,nofollow,noarchive dans l'accueil,
+robots.txt Disallow: / et indexable=false dans son manifeste. La candidate
+est donc déjà publiée par un processus non identifié, et sa réinstallation
+ne résoudrait ni les 13 anciennes routes 404 ni le référencement.
+
+**Correction réelle à autoriser :** confirmer la racine Web et le compte
+MochaHost, sauvegarder le site actuel et retrouver l'arborescence antérieure
+au 25 novembre; restaurer les pages et médias manquants en préservant
+.htaccess, /admin et /apps, puis retirer le noindex et le blocage robots
+lorsque les contenus complets sont juridiquement approuvés. Vérifier
+17/17 pages LIVE et conserver un chemin de rollback.
+
+Pas de déploiement de cette session ni de staging. Aucun achat, aucun
+envoi externe sans accord spécifique de Matt par item. Une CI verte
+n'est pas une preuve d'une restauration en production.
+
+---
+
 # Procédure de reprise après régression 404 — 5 décembre 2026
 
 **Attention :** GitHub contient une candidate statique de 9 pages,

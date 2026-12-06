@@ -1,3 +1,25 @@
+## Nouveau fait confirmé LIVE — 5 décembre 2026
+
+Le test https://github.com/takatakca/ACTIONAVOCAT.CA/actions/runs/47609845236 atteste que 7 fichiers
+sur 7 sont byte-identiques à la candidate GitHub. Les 13 autres routes
+historiques sur 17 restent en HTTP 404; aucune variante ne fonctionne.
+En outre, l'accueil porte noindex,nofollow,noarchive, robots.txt interdit
+l'exploration et le manifeste déclare indexable=false.
+
+Cela démontre que le site public **sert la candidate incomplète**.
+Cela ne démontre pas que les fichiers originaux aient été effacés du
+serveur. Inspecter d'abord le document root, les dossiers adjacents,
+les sauvegardes et les logs du 24-25 novembre.
+
+Ne pas écraser le document root avec une autre version de dist/.
+Ne pas retirer noindex tant que les contenus juridiques complets ne
+sont pas approuvés; une restauration LIVE réversible doit traiter
+simultanément les anciennes URLs et la politique d'indexation.
+L'accès à l'hébergement et les envois externes exigent l'accord de Matt
+pour chaque opération concernée.
+
+---
+
 # ACTIONAVOCAT.CA — restauration contrôlée de pages historiques
 
 ## Incident
