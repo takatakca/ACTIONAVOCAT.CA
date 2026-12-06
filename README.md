@@ -83,3 +83,19 @@ La prévisualisation est désormais `noindex` par défaut.
 Une éventuelle compilation indexable n'est autorisée qu'après reprise
 des routes, validation juridique, sauvegarde et passage du contrôle
 `npm run preflight`.
+
+## Incident LIVE confirmé — 5 décembre 2026
+
+La surveillance du site indique 13 URLs historiques HTTP 404 depuis le 25 novembre.
+Un rapprochement des empreintes SHA-256 du site avec la candidate GitHub
+([rapport 47609845236](https://github.com/takatakca/ACTIONAVOCAT.CA/actions/runs/47609845236))
+a trouvé **7 fichiers sur 7 identiques** (pages publiques, CSS et JavaScript).
+La production en ligne a aussi `noindex,nofollow,noarchive`, un
+`robots.txt` avec `Disallow: /` et un manifeste `indexable=false`.
+Ceci constitue une **publication LIVE de la candidate incomplète** ; ni
+le mécanisme ni l'auteur du déploiement ne sont identifiés.
+**Ne pas publier le candidat de neuf pages une nouvelle fois.** Rechercher
+le document root original et les sauvegardes avant toute correction.
+Les contrôles LIVE sont en lecture seule et n'envoient aucun message externe.
+Voir [l'incident #3](https://github.com/takatakca/ACTIONAVOCAT.CA/issues/3)
+et [la procédure de restauration](docs/CPANEL_RECOVERY.md).

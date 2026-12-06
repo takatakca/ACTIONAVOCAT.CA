@@ -81,6 +81,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) ===
             const parsed=JSON.parse(body);
             row.buildSha=/^[a-f0-9]{40}$/.test(parsed.sourceSha||"")?
               parsed.sourceSha:null;
+            row.buildSource=parsed.sourceSha==="local"?"local-build":row.buildSha?"commit-pinned":"unknown";
             row.indexable=typeof parsed.indexable==="boolean"?parsed.indexable:null;
           } catch {row.validJson=false;}
         }
@@ -98,10 +99,22 @@ if (process.argv[1] && fileURLToPath(import.meta.url) ===
       "strong-same-static-build-bytes":"unconfirmed",
     rows,optional
   };
+  const home=rows.find(x=>x.route==="/");
+  const robots=optional.find(x=>x.route==="/robots.txt");
+  const manifest=optional.find(x=>x.route==="/release-manifest.json");
+  output.criticalLiveSeoBlocked=
+    Boolean(home?.metaRobots?.includes("noindex")) ||
+    Boolean(robots?.disallowAll) ||
+    manifest?.indexable===false;
+  output.productionDeployProven=output.matched>=3;
+  if(output.criticalLiveSeoBlocked)console.error(
+    "CRITICAL LIVE SEO: published website has noindex or crawler blocking; do not treat fingerprint success as site health."
+  );
   await mkdir(reports,{recursive:true});
   await writeFile(join(reports,"live-fingerprint.json"),
     JSON.stringify(output,null,2)+"\n");
   console.log("LIVE exact byte matches: "+output.matched+"/"+output.checked+
     " ; evidence: "+output.evidenceStrength);
   console.log("Output: reports/live-fingerprint.json (no HTML bodies or credentials).");
+  if (process.env.FAIL_ON_LIVE_SEO==="true" && output.criticalLiveSeoBlocked) process.exitCode=1;
 }
