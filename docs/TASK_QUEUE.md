@@ -1,3 +1,22 @@
+## Réévaluation du 6 décembre 2026 — P0 toujours actif
+
+- [x] Rejouer les tests GET LIVE : 4/17 HTML 200, 13/17 HTTP 404.
+- [x] Rejouer l'empreinte LIVE : 7/7 fichiers identiques et SEO bloqué.
+- [x] Mesurer meta noindex sur cinq pages, X-Robots-Tag absent sur celles-ci,
+      robots.txt globalement bloquant et manifeste indexable=false.
+- [x] Ajouter un audit local `npm run recovery:ready` et ses tests.
+- [x] Étendre l'alerte LIVE aux en-têtes X-Robots-Tag et autres pages HTML.
+- [x] Constater CI verte sur ces deux changements, sans mutation LIVE.
+- [ ] **Restaurer la source du site historique** depuis une sauvegarde
+      vérifiée d'avant le 25 novembre, après identification du vrai cPanel.
+- [ ] Tester rollback, valider les textes juridiques et le bon contenu.
+- [ ] Faire corriger sur LIVE les 13 404 et les trois blocages SEO,
+      avec accord par item et contrôle complet post-intervention.
+
+Consulter [le rapport horodaté et les preuves](LIVE-RECOVERY-STATUS-2026-12-06.md).
+
+---
+
 ## P0 — anomalie LIVE confirmée le 5 décembre 2026
 
 - [x] Comparer octet pour octet 7 ressources LIVE avec le build Github :

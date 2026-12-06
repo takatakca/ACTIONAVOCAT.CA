@@ -1,3 +1,14 @@
+## État confirmé — 6 décembre 2026, 9 h 29 HNE
+
+LIVE en défaut : **13/17 HTTP 404**, **5/5 pages HTML avec
+meta noindex**, robots.txt Disallow: /, manifeste indexable=false;
+sept fichiers LIVE correspondent à l'aperçu incomplet GitHub.
+L'analyse renouvelée et les deux commits de diagnostic testés sont
+consignés dans [LIVE-RECOVERY-STATUS-2026-12-06.md](LIVE-RECOVERY-STATUS-2026-12-06.md).
+Aucune opération sur le serveur; issue #3 toujours ouverte.
+
+---
+
 ## Précision du rapport forensic LIVE — 5 décembre 2026
 
 La deuxième empreinte du site LIVE, conservée par la surveillance

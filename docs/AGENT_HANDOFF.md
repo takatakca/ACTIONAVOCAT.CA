@@ -1,3 +1,20 @@
+## Dernière relève — 6 décembre 2026, 9 h 29 HNE
+
+Les deux surveillances LIVE ont été relancées aujourd'hui :
+**4/17 URLs HTTP 200, 13/17 HTTP 404, 7/7 fichiers candidats identiques**;
+noindex sur les cinq pages contrôlées, robots.txt bloquant et manifeste
+indexable=false. Détails et liens de preuve dans
+[docs/LIVE-RECOVERY-STATUS-2026-12-06.md](LIVE-RECOVERY-STATUS-2026-12-06.md).
+
+Deux scripts complémentaires ont été poussés sur main et validés par CI :
+`recovery:ready` (audit local de l'export historique) et détection
+`X-Robots-Tag` en LIVE. Aucun déploiement cPanel n'a été effectué.
+**Blocage actif : source historique et document root cPanel introuvables.**
+Issue #3 reste ouverte. Garder les restrictions Matt, ne pas deviner
+la cause, le déployeur ni la disponibilité d'une sauvegarde.
+
+---
+
 ## Preuve complémentaire du manifeste LIVE — 5 décembre 2026
 
 Dans l'artefact du run
