@@ -12,7 +12,8 @@
     "preflight": "node scripts/preflight.mjs",
     "inventory:public": "node scripts/inventory-public.mjs",
     "audit:export": "node scripts/audit-export.mjs",
-    "triage:live": "node scripts/triage-live.mjs"
+    "triage:live": "node scripts/triage-live.mjs",
+    "recovery:ready": "node scripts/recovery-ready.mjs"
   },
   "engines": {
     "node": ">=20"
