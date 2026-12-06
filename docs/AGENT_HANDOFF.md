@@ -1,3 +1,25 @@
+## Preuve complémentaire du manifeste LIVE — 5 décembre 2026
+
+Dans l'artefact du run
+https://github.com/takatakca/ACTIONAVOCAT.CA/actions/runs/47609911037,
+les sept ressources étudiées concordent, et les trois indicateurs SEO
+sont bloquants. Le manifeste LIVE indique une source de build « local »,
+sans SHA Git vérifiable. Aucune preuve ne permet d'attribuer le
+déploiement à un agent ou à GitHub Actions.
+
+Le workflow forensic est maintenant volontairement **en échec** pour
+signaler une production noindex; ne pas le rendre vert artificiellement.
+La CI du code en main est indépendante.
+
+La session ne dispose pas d'un connecteur actif à cPanel :
+le connecteur du navigateur Opera était déconnecté et l'accès Chrome
+au compte d'hébergement n'est pas disponible. La recherche de plugins
+n'a révélé aucune connexion cPanel opérationnelle déjà installée.
+Ne pas envoyer de messages, achats, ou fichiers externes sans oui de
+Matt par item. Pas de publication sur staging, LIVE uniquement.
+
+---
+
 ## HANDOFF CRITIQUE — 5 décembre 2026, 23 h HNE
 
 Référentiel : takatakca/ACTIONAVOCAT.CA, branche main.

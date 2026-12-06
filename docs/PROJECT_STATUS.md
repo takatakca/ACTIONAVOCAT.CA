@@ -1,3 +1,19 @@
+## Précision du rapport forensic LIVE — 5 décembre 2026
+
+La deuxième empreinte du site LIVE, conservée par la surveillance
+https://github.com/takatakca/ACTIONAVOCAT.CA/actions/runs/47609911037,
+confirme à nouveau 7 ressources sur 7 identiques aux fichiers GitHub.
+Le manifeste public contient une source de build « local » (pas de SHA de
+commit de 40 caractères) et indexable=false. Cette mention de build
+local ne permet pas de nommer une personne ni un mécanisme de publication.
+Le contrôle SEO a **échoué comme prévu** pour ne pas masquer le noindex
+et robots.txt Disallow: /. La CI du code est séparée et réussie.
+
+Le bon compte cPanel, son document root, une sauvegarde vérifiée et un
+rollback restent indisponibles : **0 correction de production effectuée**.
+
+---
+
 ## PRIORITÉ LIVE — 5 décembre 2026, 23 h HNE
 
 **Découverte vérifiée :** le site LIVE sert exactement le candidat statique

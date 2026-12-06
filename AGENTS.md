@@ -1,3 +1,23 @@
+## DIRECTIVE MATT ACTIVE — 5 décembre 2026
+
+- Source de vérité : GitHub main + les documents Drive de coordination.
+- Aucun achat. Aucun courriel, message, partage ou envoi externe sans
+  un « oui » explicite de Matt pour l'item concerné.
+- LIVE seulement : aucune publication sur un environnement de staging.
+- Ne pas confondre push GitHub, CI verte et déploiement vérifié.
+- Un test LIVE de 7 ressources sur 7 montre que le domaine sert déjà
+  le candidat statique de ce repo, avec noindex + robots Disallow: /.
+  Les 13 anciennes pages continuent de répondre HTTP 404. La cause du
+  remplacement est inconnue et non imputable à un agent sans journal.
+- NE PAS redéployer dist/. Préserver le document root original, .htaccess,
+  /admin, /apps, les médias et les dossiers juridiques privés.
+- Demander un accord spécifique avant toute mutation sur cPanel/MochaHost ;
+  ne jamais envoyer dans le dépôt public des données client ou secrets.
+- Preuve : https://github.com/takatakca/ACTIONAVOCAT.CA/actions/runs/47609911037
+- Priorité : issue https://github.com/takatakca/ACTIONAVOCAT.CA/issues/3
+
+---
+
 ## ALERTE P0 — 2026-12-05
 
 Les 13 pages juridiques historiques ont commencé à retourner HTTP 404
