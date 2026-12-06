@@ -55,3 +55,23 @@ publier les fichiers nécessaires après validation.
   sur la production réelle.
 
 Issue de suivi : https://github.com/takatakca/ACTIONAVOCAT.CA/issues/3
+
+## Triage croisé sans mise en ligne (ajout 5 décembre 2026)
+
+Après récupération autorisée et strictement locale d'un export
+de fichiers publics, comparer le rapport HTTP existant
+\`reports/live-watch.json\` et \`reports/export-parity.json\` via :
+
+    npm run triage:live
+
+Le script ne fait **aucune** requête réseau et n'applique aucune
+restauration; il produit \`reports/recovery-triage.json\` non versionné.
+Sans export cPanel, il indique \`export-required-cannot-diagnose\`
+et **ne prétend pas connaître la cause**. Si la page est physiquement
+présente, il suggère de vérifier Document Root et Apache. Sinon, il
+suggère de comparer une ancienne sauvegarde authentique.
+
+Règles du propriétaire : LIVE seulement, aucun achat ni envoi externe
+et aucune modification du compte d'hébergement sans oui explicite de Matt
+pour chaque action correspondante.
+

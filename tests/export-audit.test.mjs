@@ -12,6 +12,7 @@ test("local export audit identifies HTML files without reading private paths", a
   try {
     await mkdir(join(temp, "service/droit-civil"), { recursive: true });
     await mkdir(join(temp, "admin"));
+    await mkdir(join(temp, "services.html"));
     await writeFile(join(temp, "index.html"), "<html>PUBLIC</html>");
     await writeFile(join(temp, "service/droit-civil.html"), "<html>PUBLIC</html>");
     await writeFile(join(temp, ".htaccess"), "# test");
@@ -29,6 +30,7 @@ test("local export audit identifies HTML files without reading private paths", a
     assert.equal(report.routes.find(x => x.route === "/service/droit-civil/mise-en-demeure").missing, true);
     assert.equal(report.protectedMarkers.find(x => x.path === "/.htaccess").exists, true);
     assert.equal(report.protectedMarkers.find(x => x.path === "/apps").exists, false);
+    assert.equal(report.routes.find(x => x.route === "/services").missing, true, "a directory named services.html is not a public page");
     assert.equal(report.protectedMarkers.find(x => x.path === "/admin").exists, true);
     assert.ok(!JSON.stringify(report).includes(temp));
   } finally {

@@ -21,13 +21,15 @@ try {
 }
 const resolvedRoot = await realpath(root);
 const reportDir = fileURLToPath(new URL("../reports/", import.meta.url));
-async function safeEntry(path) {
+async function safeEntry(path, expectedType = "file") {
   const target = resolve(root, "." + path);
   const rel = relative(root, target);
   if (rel === ".." || rel.startsWith(".." + sep) || rel.startsWith(sep)) return false;
   try {
     const stat = await lstat(target);
     if (stat.isSymbolicLink()) return false;
+    if (expectedType === "file" && !stat.isFile()) return false;
+    if (expectedType === "directory" && !stat.isDirectory()) return false;
     const physical = await realpath(target);
     const realRel = relative(resolvedRoot, physical);
     return realRel !== ".." && !realRel.startsWith(".." + sep) && !realRel.startsWith(sep);
@@ -48,7 +50,7 @@ for (const path of [...new Set(productionRoutes)]) {
 }
 const protectedMarkers = [];
 for (const path of ["/.htaccess", "/admin", "/apps"]) {
-  protectedMarkers.push({ path, exists: await safeEntry(path) });
+  protectedMarkers.push({ path, exists: await safeEntry(path, path === "/.htaccess" ? "file" : "directory") });
 }
 const report = {
   createdAt: new Date().toISOString(),
