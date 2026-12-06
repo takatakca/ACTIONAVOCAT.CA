@@ -1,3 +1,19 @@
+## Reprise du 6 décembre 2026 — bilan concurrent et développement
+
+Le benchmark Devichy (réservation en ligne, téléphone/vidéo/présentiel,
+profils) est documenté dans
+[COMPETITOR-DEVICHY-2026-12-06.md](COMPETITOR-DEVICHY-2026-12-06.md).
+Une page de préparation de consultation avec téléphone et courriel
+est codée sur main ; CI du code
+[47665714313](https://github.com/takatakca/ACTIONAVOCAT.CA/actions/runs/47665714313)
+réussie. **Le domaine LIVE n'a pas reçu ce changement.**
+
+La régression des 13 anciennes URL et l'interdiction SEO persistent
+selon la dernière surveillance. La restauration requiert toujours le
+Document Root et la sauvegarde originale du site complet; l'hébergement
+MochaHost est confirmé dans le plan Drive, sans accès validé à cPanel.
+
+---
 ## État confirmé — 6 décembre 2026, 9 h 29 HNE
 
 LIVE en défaut : **13/17 HTTP 404**, **5/5 pages HTML avec

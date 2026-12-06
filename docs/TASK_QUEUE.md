@@ -1,3 +1,28 @@
+## Reprise « finalisation » — 6 décembre 2026
+
+- [x] Lire le dernier `main`, les notes de relève et l'issue #3.
+- [x] Relire le fichier maître Drive d'hébergement (actionavocat reste
+  sur MochaHost) et le journal Codex du projet.
+- [x] Analyser **un** concurrent direct : Devichy Avocats ;
+      fonctionnalités vérifiées et écarts documentés dans
+      [le benchmark](COMPETITOR-DEVICHY-2026-12-06.md).
+- [x] Ajouter au candidat une page de préparation à la consultation,
+      sans formulaire ni agenda fictif, et des accès à cette page.
+- [x] Pousser le code, CI GitHub verte.
+- [ ] Obtenir le **document root cPanel LIVE** et une vraie sauvegarde
+      historique ; aucun accès actuellement vérifié.
+- [ ] Restaurer les 13 URL et leur contenu légal approuvé,
+      puis corriger la politique SEO `noindex` / `robots.txt`.
+- [ ] Vérifier en LIVE les 17 URL, les contenus, les indexations,
+      /admin, /apps et le rollback avant de fermer #3.
+- [ ] Pour une réservation en ligne réellement fonctionnelle,
+      propriétaire : choisir et autoriser une intégration, politique
+      de données et modalités ; aucun fournisseur acheté ou connecté.
+
+La page ajoutée au dépôt n'a **pas été déployée LIVE**.
+On ne peut pas déclarer la finalisation à 100 %.
+
+---
 ## Réévaluation du 6 décembre 2026 — P0 toujours actif
 
 - [x] Rejouer les tests GET LIVE : 4/17 HTML 200, 13/17 HTTP 404.

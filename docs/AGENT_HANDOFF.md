@@ -1,3 +1,56 @@
+## Relève — directive de finalisation du 6 décembre 2026
+
+Source de vérité au début : `a2d97282469725eea7d8e48393c2a2f9b85609a1`.
+La recherche Drive a confirmé que le dossier principal d'hébergement
+daté du 4 novembre indique explicitement : **actionavocat reste sur
+MochaHost**. Son journal Codex du 7 novembre confirme qu'il n'existe
+pas de déploiement automatique depuis ce repo et qu'il manque les
+pages historiques. Aucune nouvelle sauvegarde du Document Root propre
+à ACTIONAVOCAT n'a été trouvée dans ces notes.
+
+Un concurrent direct a été étudié : **Devichy Avocats**.
+[Analyse complète](COMPETITOR-DEVICHY-2026-12-06.md).
+Leur site public affiche la prise de rendez-vous via Appointlet pour
+téléphone/vidéo/présentiel et des profils détaillés.
+La candidate ACTIONAVOCAT ne possède pas de prise de rendez-vous réelle.
+Une page d'orientation sans collecte de données a donc été
+implémentée en code, avec des modalités à confirmer auprès du cabinet :
+`/preparer-consultation` (commit
+`42db983012c4ef10a4fe02ade95e309a35a878cd`).
+CI réussie :
+https://github.com/takatakca/ACTIONAVOCAT.CA/actions/runs/47665714313
+
+La surveillance LIVE déclenchée par le push a de nouveau **échoué** :
+https://github.com/takatakca/ACTIONAVOCAT.CA/actions/runs/47665714314 .
+Le build GitHub ne déploie aucun fichier sur cPanel ; le nouvel ajout
+n'est **pas** LIVE et aucun déploiement n'a été tenté.
+
+**Blocage vérifié :** 13 anciennes routes 404 et noindex sur les pages
+LIVE. L'accès cPanel/document root, la sauvegarde historique et
+l'approbation des textes juridiques restent dépendants du propriétaire.
+Aucune suppression du garde `preflight`, aucun déploiement forcé,
+aucune collecte de données confidentielles.
+
+---
+## Piste publique pour l'archive historique — 6 décembre 2026
+
+Des **indexations de recherche** encore visibles portent des titres
+et descriptions des anciennes pages ROMANOWSKI AVOCATS, dont :
+- https://actionavocat.ca/service/droit-civil/mise-en-demeure
+- https://actionavocat.ca/service/droit-civil/recouvrement-de-creances
+- https://actionavocat.ca/service/droit-affaires/contrats-commerciaux
+- https://actionavocat.ca/realisation-assurance
+- https://actionavocat.ca/service/droit-travail
+- https://actionavocat.ca/service/droit-civil/admissible-petites-creances
+
+Ce sont des **résultats de moteur de recherche avec contenu ancien**
+et non une preuve que les pages fonctionnent encore. Les requêtes LIVE
+de GitHub Actions rapportent toujours HTTP 404 sur ces URLs. Ces liens
+servent uniquement à identifier les noms originaux pour les sauvegardes
+cPanel et les diagnostics, **pas** à reconstituer et publier des textes
+juridiques depuis des extraits de moteur de recherche.
+
+---
 ## Dernière relève — 6 décembre 2026, 9 h 29 HNE
 
 Les deux surveillances LIVE ont été relancées aujourd'hui :
