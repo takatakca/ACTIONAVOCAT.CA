@@ -1,3 +1,13 @@
+## 10 décembre 2026 — Incident nº 3 ouvert
+
+À 17 h 13 HNE, les GET publics sur les 17 routes historiques ont donné 4 réponses HTML valides et 13 erreurs HTTP 404. Aucune des 26 variantes de ces 13 chemins n’a rétabli une page. Les sept ressources du contrôle d’empreintes sont identiques au build de `ba95f66`. Les cinq pages HTML contrôlées portent `noindex`, robots.txt interdit l’exploration et le manifeste indique `indexable=false` sans SHA Git. [Surveillance GitHub du 10 décembre](https://github.com/takatakca/ACTIONAVOCAT.CA/actions/runs/48471014946)
+
+La page `/preparer-consultation` répond désormais HTTP 200. Son empreinte SHA-256 publique et celle du fichier compilé correspondent (`3d1a4f2133881c30284f65d6da168a0a88d08e32b0c05ebe3ccdefa34bad946e`). Le mécanisme de publication reste inconnu.
+
+Le test d’audit d’export écrivait ses données fictives dans le rapport opérationnel `reports/export-parity.json`. Il s’exécute désormais dans un répertoire temporaire isolé. Après compilation des 10 pages et passage des 23 tests dans une copie propre, aucun rapport d’export fictif n’était présent. Le triage indique que les 13 diagnostics exigent l’export. Régénérer tout ancien rapport de provenance incertaine depuis une copie authentifiée avant de l’utiliser.
+
+La recherche dans les sources accessibles n’a fourni ni export privé de la racine active MochaHost, ni sauvegarde restaurable datée du 24 novembre ou antérieure. La prochaine étape est d’auditer ces copies et de vérifier le retour arrière. Le précontrôle reste bloqué par les 13 routes absentes, le mode noindex et l’approbation manquante. La restauration LIVE exige ensuite l’accord de Matt, la validation des textes du cabinet et le contrôle des 17 pages, de l’indexation et des services protégés. Aucun fichier de production modifié.
+
 ## Relève — directive de finalisation du 6 décembre 2026
 
 Source de vérité au début : `a2d97282469725eea7d8e48393c2a2f9b85609a1`.

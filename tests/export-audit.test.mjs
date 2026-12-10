@@ -1,8 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { mkdtemp, mkdir, writeFile, readFile, rm, symlink } from "node:fs/promises";
+import { mkdtemp, mkdir, copyFile, writeFile, readFile, rm, symlink } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
 
@@ -17,11 +17,18 @@ test("local export audit identifies HTML files without reading private paths", a
     await writeFile(join(temp, "service/droit-civil.html"), "<html>PUBLIC</html>");
     await writeFile(join(temp, ".htaccess"), "# test");
     await symlink(join(temp, "index.html"), join(temp, "service/droit-civil/mise-en-demeure.html"));
+    // Run the CLI in an isolated project so fixtures cannot replace a real cPanel report.
+    const sandbox = join(temp, "project");
+    for (const file of ["scripts/audit-export.mjs", "src/content.mjs"]) {
+      const target = join(sandbox, file);
+      await mkdir(dirname(target), { recursive: true });
+      await copyFile(join(project, file), target);
+    }
     const run = spawnSync(process.execPath, ["scripts/audit-export.mjs", temp], {
-      cwd: project, encoding: "utf8"
+      cwd: sandbox, encoding: "utf8"
     });
     assert.equal(run.status, 0, run.stderr);
-    const report = JSON.parse(await readFile(join(project, "reports/export-parity.json"), "utf8"));
+    const report = JSON.parse(await readFile(join(sandbox, "reports/export-parity.json"), "utf8"));
     assert.ok(report.matchedRoutes >= 2);
     assert.equal(report.sourceFilesCopied, false);
     assert.equal(report.exportLocationIncluded, false);
