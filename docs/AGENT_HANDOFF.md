@@ -1,3 +1,13 @@
+## 14 décembre 2026 — Supervision fleet, 03 h 46 HNE
+
+Les deux jobs de lecture publique relancés à 03:46:39–03:46:40 HNE confirment 4/17 routes historiques HTTP 200, 13/17 HTTP 404 et 0 variante disponible ([job 151508546075](https://github.com/takatakca/ACTIONAVOCAT.CA/actions/runs/49212457607/job/151508546075)). Les cinq pages HTML échantillonnées portent noindex,nofollow,noarchive, sans X-Robots-Tag noindex ; robots.txt HTTP 200 Disallow: / ; manifeste HTTP 200 indexable=false, source locale sans SHA Git ([job 151508553959](https://github.com/takatakca/ACTIONAVOCAT.CA/actions/runs/47661096754/job/151508553959), artefact 16732302326).
+
+Le job d'empreinte utilise un ancien commit a98b4a7e (1/7 correspondance). Recomparaison hors ligne des sept SHA-256 SERVIS de cet artefact neuf avec les fichiers de l'artefact de build main 99fd9b56152f47cdba1e40211e6dee0525e80452 (artefact 16461664122, [CI 48660320119](https://github.com/takatakca/ACTIONAVOCAT.CA/actions/runs/48660320119)) : **7/7 identiques**. Accueil : ROMANOWSKI AVOCATS | Cabinet en litige civil à Montréal (titre du fichier aux octets identiques). Cela prouve la parité des ressources échantillonnées, pas la version complète, le processus de publication ni une restauration. Le SHA servi reste non déclaré.
+
+PR #4 complétée par une séparation stricte des preuves d'empreinte, SHA manifeste et disponibilité SEO : plus de faux verdict de déploiement avec trois fichiers seulement, SEO non vérifié si preuves requises manquantes, redirections non suivies pour les empreintes exactes. Tests unitaires hors réseau ; aucune mutation production. Le journal Drive a été relu, recherche nominale ActionAvocat : trois notes connues, aucune sauvegarde spécifique identifiée dans ces résultats. L'issue #3 reste NO-GO. Ne pas réinstaller dist/ ni enlever noindex avant restauration des pages historiques approuvées. Prochaine priorité : accès autorisé au document root MochaHost et copie privée de la sauvegarde restaurable du 24 novembre ou antérieure.
+
+---
+
 ## 14 décembre 2026 — Fleet 8/15, branche de diagnostic uniquement (HNE)
 
 Main de départ : `99fd9b56152f47cdba1e40211e6dee0525e80452`. Le dernier run de surveillance [49212457607](https://github.com/takatakca/ACTIONAVOCAT.CA/actions/runs/49212457607) a vérifié à 23 h 28 HNE le 13 décembre : 4/17 HTTP 200, 13/17 HTTP 404, aucune variante de réécriture disponible. Build CI [48660320119](https://github.com/takatakca/ACTIONAVOCAT.CA/actions/runs/48660320119) vert. Le journal Drive du 10 décembre confirme l'absence de l'export réel et de la sauvegarde historique. Aucun SHA servi nouveau vérifié.
