@@ -3,38 +3,12 @@ import { mkdir, writeFile, appendFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { join } from "node:path";
 import { productionRoutes } from "../src/content.mjs";
-import { alternatePaths, safePath, failureDiagnosis } from "./live-probes.mjs";
+import { alternatePaths, failureDiagnosis, probePublicRoute } from "./live-probes.mjs";
 
 const origin = "https://actionavocat.ca";
 const records = [];
 const reportDir = fileURLToPath(new URL("../reports/", import.meta.url));
-const excluded = /^\/(?:admin|apps|api|login|logout|wp-admin|\.well-known)(?:\/|$)/i;
-async function check(path) {
-  if (!path.startsWith("/") || excluded.test(path) ||
-      !/^\/[A-Za-z0-9/_-]*?(?:\.html)?$/.test(path)) {
-    return { status: null, ok: false, problem: "unsafe-path" };
-  }
-  try {
-    const response = await fetch(origin + path, {
-      method: "GET",
-      redirect: "follow",
-      headers: { "User-Agent": "ActionAvocat-ReadOnly-Monitor/2.0" },
-      signal: AbortSignal.timeout(12000)
-    });
-    const final = new URL(response.url);
-    const html = (response.headers.get("content-type") || "").includes("text/html");
-    const body = html && response.ok ? await response.text() : "";
-    const ok = response.ok && final.origin === origin && html && /<title[\s>]/i.test(body);
-    return {
-      status: response.status,
-      ok,
-      finalPath: final.origin === origin ? safePath(final.pathname) : "[external-redirect]",
-      html: Boolean(html)
-    };
-  } catch (error) {
-    return { status: null, ok: false, problem: error.name || "NetworkError" };
-  }
-}
+const check = path => probePublicRoute(path, { origin });
 for (const path of [...new Set(productionRoutes)]) {
   const primary = await check(path);
   const probes = [];
@@ -49,7 +23,7 @@ for (const path of [...new Set(productionRoutes)]) {
   records.push(row);
   console.log((primary.ok ? "OK   " : "FAIL ") +
     String(primary.status ?? "ERR") + " " + path + " → " + (primary.finalPath || "-") +
-    (primary.ok ? "" : " [" + row.diagnosis + "]"));
+    (primary.ok ? "" : " [" + row.diagnosis + (row.problem ? ": " + row.problem : "") + "]"));
 }
 const failed = records.filter((row) => !row.ok);
 const suspectedRewrite = failed.filter((row) => row.diagnosis.includes("rewrite-suspected"));

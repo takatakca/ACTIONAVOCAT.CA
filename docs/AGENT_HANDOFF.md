@@ -1,3 +1,11 @@
+## 14 décembre 2026 — Fleet 8/15, branche de diagnostic uniquement (HNE)
+
+Main de départ : `99fd9b56152f47cdba1e40211e6dee0525e80452`. Le dernier run de surveillance [49212457607](https://github.com/takatakca/ACTIONAVOCAT.CA/actions/runs/49212457607) a vérifié à 23 h 28 HNE le 13 décembre : 4/17 HTTP 200, 13/17 HTTP 404, aucune variante de réécriture disponible. Build CI [48660320119](https://github.com/takatakca/ACTIONAVOCAT.CA/actions/runs/48660320119) vert. Le journal Drive du 10 décembre confirme l'absence de l'export réel et de la sauvegarde historique. Aucun SHA servi nouveau vérifié.
+
+La branche `fleet8/strict-public-route-monitor-20261214` durcit la surveillance publique : GET uniquement, redirections manuelles limitées aux variantes équivalentes de la même route et du même domaine, refus des redirections vers une autre page ou un espace protégé, HTTP 200 HTML et titre non vide exigés. Tests de régression simulés; aucun appel de test à la production. Ce correctif de diagnostic ne restaure pas les fichiers historiques. Aucun merge ni déploiement; issue #3 ouverte. La cause serveur reste indéterminée. Prochaine priorité : obtenir les copies privées du document root actif et d'une sauvegarde restaurable du 24 novembre ou antérieure; ne jamais mettre ces copies dans GitHub public.
+
+---
+
 ## 10 décembre 2026 — Incident nº 3 ouvert
 
 À 17 h 13 HNE, les GET publics sur les 17 routes historiques ont donné 4 réponses HTML valides et 13 erreurs HTTP 404. Aucune des 26 variantes de ces 13 chemins n’a rétabli une page. Les sept ressources du contrôle d’empreintes sont identiques au build de `ba95f66`. Les cinq pages HTML contrôlées portent `noindex`, robots.txt interdit l’exploration et le manifeste indique `indexable=false` sans SHA Git. [Surveillance GitHub du 10 décembre](https://github.com/takatakca/ACTIONAVOCAT.CA/actions/runs/48471014946)
