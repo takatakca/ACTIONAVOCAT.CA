@@ -97,3 +97,8 @@ Règles du propriétaire : LIVE seulement, aucun achat ni envoi externe
 et aucune modification du compte d'hébergement sans oui explicite de Matt
 pour chaque action correspondante.
 
+
+
+## 14 décembre — contrôle de qualité des preuves du triage
+
+Le rapport de surveillance doit identifier https://actionavocat.ca, la date du contrôle et l'absence de mutation. Les 17 routes attendues sont comptées séparément : saines, en échec observé, non vérifiées. Un rapport tronqué, dupliqué ou incohérent ne peut produire un verdict de parité historique. Une erreur autre que 404 exige une analyse HTTP, pas une conclusion sur la présence d'un fichier. Un export local incomplet ou malformé ne prouve pas une cause. Les résultats restent des indices techniques : aucune approbation de publication ni preuve de rollback n'est générée. Ne jamais joindre une sauvegarde au dépôt public.

@@ -1,3 +1,15 @@
+## 14 décembre 2026 — Supervision fleet, 05 h 20 HNE
+
+Relève et journal Drive relus. Le document maître TAKATAK hébergement, modifié à 00:26 HNE, confirme que actionavocat reste sur MochaHost volontairement. Recherche ciblée dans le dossier de coordination (sauvegarde/backup/cPanel/MochaHost) : aucun export restaurable spécifiquement attribué à ActionAvocat identifié; ne pas confondre les autres projets.
+
+Preuves GET fraîches : [job 151564386128](https://github.com/takatakca/ACTIONAVOCAT.CA/actions/runs/49212457607/job/151564386128), artefact 16740135011 lu : 4/17 HTML 200, 13/17 404, 26/26 variantes 404 à 05:20:37 HNE. [Job empreintes 151564407148](https://github.com/takatakca/ACTIONAVOCAT.CA/actions/runs/47661096754/job/151564407148), artefact 16739880846 lu : 5/5 HTML avec noindex,nofollow,noarchive, robots.txt Disallow: /, manifeste HTTP 200 indexable=false, local-build sans SHA Git. Comparaison réelle hors ligne contre l'artefact 16461664122 de main 99fd9b56 : 7/7 empreintes SERVIES identiques. Titre accueil ROMANOWSKI AVOCATS | Cabinet en litige civil à Montréal. Aucun SHA Git servi déclaré; le job d'empreintes ancien a98b4a7e donne 1/7, ce n'est pas la référence main.
+
+PR #4 complétée : le triage hors ligne exige un rapport LIVE de la bonne origine, distingue routes non vérifiées et échecs observés, rejette doublons, faux booléens et succès incohérents. Un export incomplet ou malformé ne permet pas d'inventer une cause; les erreurs HTTP hors 404 sont distinguées. Aucun rapport partiel ne peut certifier toutes les routes. Aucune approbation de release générée, aucun accès protégé ni mutation production. CI à vérifier sur HEAD.
+
+NO-GO. Priorité unique : accès autorisé au document root MochaHost réel et sauvegarde privée restaurable du 24 novembre ou antérieure, puis audit local, preuve rollback et approbation des textes. Ne pas remplacer dist/ ni lever prématurément noindex.
+
+---
+
 ## 14 décembre 2026 — Supervision fleet, 03 h 46 HNE
 
 Les deux jobs de lecture publique relancés à 03:46:39–03:46:40 HNE confirment 4/17 routes historiques HTTP 200, 13/17 HTTP 404 et 0 variante disponible ([job 151508546075](https://github.com/takatakca/ACTIONAVOCAT.CA/actions/runs/49212457607/job/151508546075)). Les cinq pages HTML échantillonnées portent noindex,nofollow,noarchive, sans X-Robots-Tag noindex ; robots.txt HTTP 200 Disallow: / ; manifeste HTTP 200 indexable=false, source locale sans SHA Git ([job 151508553959](https://github.com/takatakca/ACTIONAVOCAT.CA/actions/runs/47661096754/job/151508553959), artefact 16732302326).
