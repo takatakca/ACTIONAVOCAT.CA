@@ -1,3 +1,11 @@
+## 14 décembre 2026 — reprise flotte, 05 h 34 HNE
+
+Notes GitHub et journal Drive relus, main 99fd9b56 inchangé. Nouvelle surveillance LIVE [job 151572957285](https://github.com/takatakca/ACTIONAVOCAT.CA/actions/runs/49212457607/job/151572957285) à 05:34:33–35 HNE : 4/17 routes historiques HTTP 200, 13/17 404, zéro variante de récupération. [Job empreintes 151572964487](https://github.com/takatakca/ACTIONAVOCAT.CA/actions/runs/47661096754/job/151572964487) : blocage SEO confirmé par l'alerte, 1/7 octets identiques à l'ancien commit de référence a98b4a7e. Ne pas interpréter cet ancien référentiel comme le main courant.
+
+Blocage : accès autorisé au document root MochaHost et sauvegarde privée restaurable du 24 novembre ou antérieure non disponibles. Volet indépendant : ajout du comparateur hors ligne `npm run recovery:compare` des deux copies publiques isolées. Détecte les pages historiques récupérables pour revue, les différences, doublons de contenu, alias ambigus, chemins non sûrs et sources absentes. Ne copie aucun fichier, ne produit ni autorisation ni preuve de rollback, ne publie pas de contenu. Tests synthétiques, non assimilables aux deux véritables copies. CI à vérifier sur HEAD. Incident #3 demeure ouvert; aucun merge ou déploiement.
+
+---
+
 ## 14 décembre 2026 — Supervision fleet, 05 h 20 HNE
 
 Relève et journal Drive relus. Le document maître TAKATAK hébergement, modifié à 00:26 HNE, confirme que actionavocat reste sur MochaHost volontairement. Recherche ciblée dans le dossier de coordination (sauvegarde/backup/cPanel/MochaHost) : aucun export restaurable spécifiquement attribué à ActionAvocat identifié; ne pas confondre les autres projets.

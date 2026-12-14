@@ -13,7 +13,8 @@
     "inventory:public": "node scripts/inventory-public.mjs",
     "audit:export": "node scripts/audit-export.mjs",
     "triage:live": "node scripts/triage-live.mjs",
-    "recovery:ready": "node scripts/recovery-ready.mjs"
+    "recovery:ready": "node scripts/recovery-ready.mjs",
+    "recovery:compare": "node scripts/compare-recovery-exports.mjs"
   },
   "engines": {
     "node": ">=20"
