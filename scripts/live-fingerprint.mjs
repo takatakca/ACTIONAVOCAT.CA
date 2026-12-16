@@ -37,6 +37,42 @@ export function comparison(localBytes, servedBytes, status, originMatches) {
     localSha256: hash(localBytes),
     servedSha256: status === 200 && originMatches ? hash(servedBytes) : null };
 }
+// Separate sample parity, commit identity and release readiness. A few
+// matching resources cannot prove a deployment, especially without a SHA.
+export function evaluateEvidence(rows, optional, localBuildSha) {
+  const byRoute = new Map(rows.map(row => [row.route, row]));
+  const sampleComplete = rows.length === targets.length &&
+    targets.every(target => {
+      const row = byRoute.get(target.route);
+      return row?.kind === target.kind && row.httpStatus === 200 && row.sameOrigin === true;
+    });
+  const matched = rows.filter(row => row.exactByteMatch === true).length;
+  const sampleMatchesReference = sampleComplete && matched === targets.length;
+  const robots = optional.find(row => row.route === "/robots.txt");
+  const manifest = optional.find(row => row.route === "/release-manifest.json");
+  const validOptional = row => row?.httpStatus === 200 && row.sameOrigin === true;
+  const servedManifestMatchesReference = /^[a-f0-9]{40}$/.test(localBuildSha || "") &&
+    validOptional(manifest) && manifest.buildSha === localBuildSha;
+  const criticalLiveSeoBlocked = rows.some(row =>
+    xRobotsNoindex(row.metaRobots) || row.xRobotsTagNoindex === true) ||
+    robots?.disallowAll === true || manifest?.indexable === false;
+  const seoEvidenceComplete = targets.filter(target => target.kind === "html").every(target => {
+    const row = byRoute.get(target.route);
+    return row?.httpStatus === 200 && row.sameOrigin === true &&
+      typeof row.metaRobots === "string" && typeof row.xRobotsTagNoindex === "boolean";
+  }) && validOptional(robots) && typeof robots.disallowAll === "boolean" &&
+    validOptional(manifest) && typeof manifest.indexable === "boolean";
+  return {
+    matched, checked: rows.length, sampleComplete, sampleMatchesReference,
+    servedManifestMatchesReference: Boolean(servedManifestMatchesReference),
+    productionVersionConfirmed: sampleMatchesReference && Boolean(servedManifestMatchesReference),
+    // Sampling cannot establish the deployment mechanism or full route parity.
+    productionDeployProven: false,
+    evidenceStrength: sampleMatchesReference ? "complete-sampled-build-bytes" :
+      matched > 0 ? "partial-sampled-build-bytes" : "unconfirmed",
+    criticalLiveSeoBlocked, seoEvidenceComplete: Boolean(seoEvidenceComplete)
+  };
+}
 if (process.argv[1] && fileURLToPath(import.meta.url) ===
     (await import("node:path")).resolve(process.argv[1])) {
   const rows = [];
@@ -44,13 +80,13 @@ if (process.argv[1] && fileURLToPath(import.meta.url) ===
     const local = await readFile(join(dir,target.file));
     try {
       const response = await fetch(origin + target.route, {
-        method:"GET", redirect:"follow",
+        method:"GET", redirect:"manual",
         headers:{"User-Agent":"ActionAvocat-LiveFingerprint/1.0"},
         signal: AbortSignal.timeout(12000)
       });
       const final = new URL(response.url);
       const sameOrigin = final.origin === origin;
-      const bytes = Buffer.from(await response.arrayBuffer());
+      const bytes = sameOrigin && response.status === 200 ? Buffer.from(await response.arrayBuffer()) : Buffer.alloc(0);
       const check = comparison(local,bytes,response.status,sameOrigin);
       const item = {
         route:target.route,kind:target.kind,httpStatus:response.status,
@@ -73,12 +109,12 @@ if (process.argv[1] && fileURLToPath(import.meta.url) ===
   for (const route of ["/robots.txt","/release-manifest.json"]) {
     try {
       const response = await fetch(origin+route, {
-        method:"GET",redirect:"follow",signal:AbortSignal.timeout(12000),
+        method:"GET",redirect:"manual",signal:AbortSignal.timeout(12000),
         headers:{"User-Agent":"ActionAvocat-LiveFingerprint/1.0"}
       });
       const sameOrigin = new URL(response.url).origin === origin;
       const row={route,httpStatus:response.status,sameOrigin};
-      if(sameOrigin && response.ok) {
+      if(sameOrigin && response.status === 200) {
         const body=await response.text();
         if(route==="/robots.txt")row.disallowAll=/^\s*Disallow:\s*\/\s*$/im.test(body);
         if(route==="/release-manifest.json") {
@@ -94,32 +130,21 @@ if (process.argv[1] && fileURLToPath(import.meta.url) ===
       optional.push(row);
     } catch(error){optional.push({route,error:error.name||"NetworkError"});}
   }
-  const output={
-    inspectedAt:new Date().toISOString(),origin,
-    localBuildSha:process.env.GITHUB_SHA||"local",
-    httpReadOnly:true,productionModified:false,
-    matched:rows.filter(x=>x.exactByteMatch).length,
-    checked:rows.length,
-    evidenceStrength:rows.filter(x=>x.exactByteMatch).length>=3?
-      "strong-same-static-build-bytes":"unconfirmed",
-    rows,optional
+  const localBuildSha = process.env.GITHUB_SHA || "local";
+  const output = {
+    inspectedAt: new Date().toISOString(), origin, localBuildSha,
+    httpReadOnly: true, productionModified: false,
+    rows, optional, ...evaluateEvidence(rows, optional, localBuildSha)
   };
-  const home=rows.find(x=>x.route==="/");
-  const robots=optional.find(x=>x.route==="/robots.txt");
-  const manifest=optional.find(x=>x.route==="/release-manifest.json");
-  output.criticalLiveSeoBlocked=
-    rows.some(row=>row.metaRobots?.includes("noindex")||row.xRobotsTagNoindex) ||
-    Boolean(robots?.disallowAll) ||
-    manifest?.indexable===false;
-  output.productionDeployProven=output.matched>=3;
-  if(output.criticalLiveSeoBlocked)console.error(
-    "CRITICAL LIVE SEO: published website has noindex or crawler blocking; do not treat fingerprint success as site health."
-  );
+  if (output.criticalLiveSeoBlocked) console.error(
+    "CRITICAL LIVE SEO: published website has noindex or crawler blocking; do not treat fingerprint success as site health.");
+  if (!output.seoEvidenceComplete) console.error(
+    "LIVE SEO EVIDENCE INCOMPLETE: one or more required public responses are unverified.");
   await mkdir(reports,{recursive:true});
   await writeFile(join(reports,"live-fingerprint.json"),
     JSON.stringify(output,null,2)+"\n");
   console.log("LIVE exact byte matches: "+output.matched+"/"+output.checked+
     " ; evidence: "+output.evidenceStrength);
   console.log("Output: reports/live-fingerprint.json (no HTML bodies or credentials).");
-  if (process.env.FAIL_ON_LIVE_SEO==="true" && output.criticalLiveSeoBlocked) process.exitCode=1;
+  if (process.env.FAIL_ON_LIVE_SEO==="true" && (output.criticalLiveSeoBlocked || !output.seoEvidenceComplete)) process.exitCode=1;
 }

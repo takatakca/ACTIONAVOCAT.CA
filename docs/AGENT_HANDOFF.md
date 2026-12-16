@@ -1,3 +1,41 @@
+## 14 décembre 2026 — reprise flotte, 05 h 34 HNE
+
+Notes GitHub et journal Drive relus, main 99fd9b56 inchangé. Nouvelle surveillance LIVE [job 151572957285](https://github.com/takatakca/ACTIONAVOCAT.CA/actions/runs/49212457607/job/151572957285) à 05:34:33–35 HNE : 4/17 routes historiques HTTP 200, 13/17 404, zéro variante de récupération. [Job empreintes 151572964487](https://github.com/takatakca/ACTIONAVOCAT.CA/actions/runs/47661096754/job/151572964487) : blocage SEO confirmé par l'alerte, 1/7 octets identiques à l'ancien commit de référence a98b4a7e. Ne pas interpréter cet ancien référentiel comme le main courant.
+
+Blocage : accès autorisé au document root MochaHost et sauvegarde privée restaurable du 24 novembre ou antérieure non disponibles. Volet indépendant : ajout du comparateur hors ligne `npm run recovery:compare` des deux copies publiques isolées. Détecte les pages historiques récupérables pour revue, les différences, doublons de contenu, alias ambigus, chemins non sûrs et sources absentes. Ne copie aucun fichier, ne produit ni autorisation ni preuve de rollback, ne publie pas de contenu. Tests synthétiques, non assimilables aux deux véritables copies. CI à vérifier sur HEAD. Incident #3 demeure ouvert; aucun merge ou déploiement.
+
+---
+
+## 14 décembre 2026 — Supervision fleet, 05 h 20 HNE
+
+Relève et journal Drive relus. Le document maître TAKATAK hébergement, modifié à 00:26 HNE, confirme que actionavocat reste sur MochaHost volontairement. Recherche ciblée dans le dossier de coordination (sauvegarde/backup/cPanel/MochaHost) : aucun export restaurable spécifiquement attribué à ActionAvocat identifié; ne pas confondre les autres projets.
+
+Preuves GET fraîches : [job 151564386128](https://github.com/takatakca/ACTIONAVOCAT.CA/actions/runs/49212457607/job/151564386128), artefact 16740135011 lu : 4/17 HTML 200, 13/17 404, 26/26 variantes 404 à 05:20:37 HNE. [Job empreintes 151564407148](https://github.com/takatakca/ACTIONAVOCAT.CA/actions/runs/47661096754/job/151564407148), artefact 16739880846 lu : 5/5 HTML avec noindex,nofollow,noarchive, robots.txt Disallow: /, manifeste HTTP 200 indexable=false, local-build sans SHA Git. Comparaison réelle hors ligne contre l'artefact 16461664122 de main 99fd9b56 : 7/7 empreintes SERVIES identiques. Titre accueil ROMANOWSKI AVOCATS | Cabinet en litige civil à Montréal. Aucun SHA Git servi déclaré; le job d'empreintes ancien a98b4a7e donne 1/7, ce n'est pas la référence main.
+
+PR #4 complétée : le triage hors ligne exige un rapport LIVE de la bonne origine, distingue routes non vérifiées et échecs observés, rejette doublons, faux booléens et succès incohérents. Un export incomplet ou malformé ne permet pas d'inventer une cause; les erreurs HTTP hors 404 sont distinguées. Aucun rapport partiel ne peut certifier toutes les routes. Aucune approbation de release générée, aucun accès protégé ni mutation production. CI à vérifier sur HEAD.
+
+NO-GO. Priorité unique : accès autorisé au document root MochaHost réel et sauvegarde privée restaurable du 24 novembre ou antérieure, puis audit local, preuve rollback et approbation des textes. Ne pas remplacer dist/ ni lever prématurément noindex.
+
+---
+
+## 14 décembre 2026 — Supervision fleet, 03 h 46 HNE
+
+Les deux jobs de lecture publique relancés à 03:46:39–03:46:40 HNE confirment 4/17 routes historiques HTTP 200, 13/17 HTTP 404 et 0 variante disponible ([job 151508546075](https://github.com/takatakca/ACTIONAVOCAT.CA/actions/runs/49212457607/job/151508546075)). Les cinq pages HTML échantillonnées portent noindex,nofollow,noarchive, sans X-Robots-Tag noindex ; robots.txt HTTP 200 Disallow: / ; manifeste HTTP 200 indexable=false, source locale sans SHA Git ([job 151508553959](https://github.com/takatakca/ACTIONAVOCAT.CA/actions/runs/47661096754/job/151508553959), artefact 16732302326).
+
+Le job d'empreinte utilise un ancien commit a98b4a7e (1/7 correspondance). Recomparaison hors ligne des sept SHA-256 SERVIS de cet artefact neuf avec les fichiers de l'artefact de build main 99fd9b56152f47cdba1e40211e6dee0525e80452 (artefact 16461664122, [CI 48660320119](https://github.com/takatakca/ACTIONAVOCAT.CA/actions/runs/48660320119)) : **7/7 identiques**. Accueil : ROMANOWSKI AVOCATS | Cabinet en litige civil à Montréal (titre du fichier aux octets identiques). Cela prouve la parité des ressources échantillonnées, pas la version complète, le processus de publication ni une restauration. Le SHA servi reste non déclaré.
+
+PR #4 complétée par une séparation stricte des preuves d'empreinte, SHA manifeste et disponibilité SEO : plus de faux verdict de déploiement avec trois fichiers seulement, SEO non vérifié si preuves requises manquantes, redirections non suivies pour les empreintes exactes. Tests unitaires hors réseau ; aucune mutation production. Le journal Drive a été relu, recherche nominale ActionAvocat : trois notes connues, aucune sauvegarde spécifique identifiée dans ces résultats. L'issue #3 reste NO-GO. Ne pas réinstaller dist/ ni enlever noindex avant restauration des pages historiques approuvées. Prochaine priorité : accès autorisé au document root MochaHost et copie privée de la sauvegarde restaurable du 24 novembre ou antérieure.
+
+---
+
+## 14 décembre 2026 — Fleet 8/15, branche de diagnostic uniquement (HNE)
+
+Main de départ : `99fd9b56152f47cdba1e40211e6dee0525e80452`. Le dernier run de surveillance [49212457607](https://github.com/takatakca/ACTIONAVOCAT.CA/actions/runs/49212457607) a vérifié à 23 h 28 HNE le 13 décembre : 4/17 HTTP 200, 13/17 HTTP 404, aucune variante de réécriture disponible. Build CI [48660320119](https://github.com/takatakca/ACTIONAVOCAT.CA/actions/runs/48660320119) vert. Le journal Drive du 10 décembre confirme l'absence de l'export réel et de la sauvegarde historique. Aucun SHA servi nouveau vérifié.
+
+La branche `fleet8/strict-public-route-monitor-20261214` durcit la surveillance publique : GET uniquement, redirections manuelles limitées aux variantes équivalentes de la même route et du même domaine, refus des redirections vers une autre page ou un espace protégé, HTTP 200 HTML et titre non vide exigés. Tests de régression simulés; aucun appel de test à la production. Ce correctif de diagnostic ne restaure pas les fichiers historiques. Aucun merge ni déploiement; issue #3 ouverte. La cause serveur reste indéterminée. Prochaine priorité : obtenir les copies privées du document root actif et d'une sauvegarde restaurable du 24 novembre ou antérieure; ne jamais mettre ces copies dans GitHub public.
+
+---
+
 ## 10 décembre 2026 — Incident nº 3 ouvert
 
 À 17 h 13 HNE, les GET publics sur les 17 routes historiques ont donné 4 réponses HTML valides et 13 erreurs HTTP 404. Aucune des 26 variantes de ces 13 chemins n’a rétabli une page. Les sept ressources du contrôle d’empreintes sont identiques au build de `ba95f66`. Les cinq pages HTML contrôlées portent `noindex`, robots.txt interdit l’exploration et le manifeste indique `indexable=false` sans SHA Git. [Surveillance GitHub du 10 décembre](https://github.com/takatakca/ACTIONAVOCAT.CA/actions/runs/48471014946)

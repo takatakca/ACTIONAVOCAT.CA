@@ -97,3 +97,18 @@ Règles du propriétaire : LIVE seulement, aucun achat ni envoi externe
 et aucune modification du compte d'hébergement sans oui explicite de Matt
 pour chaque action correspondante.
 
+
+
+## 14 décembre — contrôle de qualité des preuves du triage
+
+Le rapport de surveillance doit identifier https://actionavocat.ca, la date du contrôle et l'absence de mutation. Les 17 routes attendues sont comptées séparément : saines, en échec observé, non vérifiées. Un rapport tronqué, dupliqué ou incohérent ne peut produire un verdict de parité historique. Une erreur autre que 404 exige une analyse HTTP, pas une conclusion sur la présence d'un fichier. Un export local incomplet ou malformé ne prouve pas une cause. Les résultats restent des indices techniques : aucune approbation de publication ni preuve de rollback n'est générée. Ne jamais joindre une sauvegarde au dépôt public.
+
+
+## 14 décembre — comparaison des deux copies locales avant restauration
+
+Sur deux **copies publiques isolées et immuables pendant l'audit**, jamais directement sur la production :
+
+    mkdir -p reports
+    npm run --silent recovery:compare -- /copie-actuelle /copie-historique > reports/recovery-comparison.json
+
+Le rapport couvre les 17 routes connues, distingue fichier disponible dans la sauvegarde, octets identiques ou différents, source manquante, alias ambigus et chemins refusés. Une page dupliquée ou invalide impose une revue. Le script refuse les racines communes/imbriquées, liens symboliques ou physiques et fichiers de plus de 1 Mio ; seules les variantes HTML explicitement inventoriées sont lues. Aucun corps HTML, titre, hash ou chemin absolu n'est publié dans le rapport. Il ne parcourt ni les médias ni les espaces privés et ne teste pas Apache. Une comparaison n'est pas une restauration, ne vérifie ni provenance ni date de sauvegarde et ne délivre aucune autorisation. Conserver le rapport localement. Ne jamais transmettre les copies dans GitHub public. Les fichiers existants restent intacts.
