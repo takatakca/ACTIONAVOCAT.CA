@@ -12,6 +12,8 @@ test("local export audit identifies HTML files without reading private paths", a
   try {
     await mkdir(join(temp, "service/droit-civil"), { recursive: true });
     await mkdir(join(temp, "admin"));
+    await writeFile(join(temp, "admin/index.html"), "<html>PRIVATE FIXTURE</html>");
+    await symlink(join(temp, "admin"), join(temp, "service/droit-civil/recouvrement-de-creances"), "dir");
     await mkdir(join(temp, "services.html"));
     await writeFile(join(temp, "index.html"), "<html>PUBLIC</html>");
     await writeFile(join(temp, "service/droit-civil.html"), "<html>PUBLIC</html>");
@@ -35,6 +37,7 @@ test("local export audit identifies HTML files without reading private paths", a
     assert.equal(report.routes.find(x => x.route === "/").missing, false);
     assert.equal(report.routes.find(x => x.route === "/service/droit-civil").missing, false);
     assert.equal(report.routes.find(x => x.route === "/service/droit-civil/mise-en-demeure").missing, true);
+    assert.equal(report.routes.find(x => x.route === "/service/droit-civil/recouvrement-de-creances").missing, true, "an ancestor symlink into a protected directory must not count as a public file");
     assert.equal(report.protectedMarkers.find(x => x.path === "/.htaccess").exists, true);
     assert.equal(report.protectedMarkers.find(x => x.path === "/apps").exists, false);
     assert.equal(report.routes.find(x => x.route === "/services").missing, true, "a directory named services.html is not a public page");
