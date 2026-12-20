@@ -26,13 +26,21 @@ async function safeEntry(path, expectedType = "file") {
   const rel = relative(root, target);
   if (rel === ".." || rel.startsWith(".." + sep) || rel.startsWith(sep)) return false;
   try {
-    const stat = await lstat(target);
-    if (stat.isSymbolicLink()) return false;
-    if (expectedType === "file" && !stat.isFile()) return false;
-    if (expectedType === "directory" && !stat.isDirectory()) return false;
-    const physical = await realpath(target);
-    const realRel = relative(resolvedRoot, physical);
-    return realRel !== ".." && !realRel.startsWith(".." + sep) && !realRel.startsWith(sep);
+    // Refuse symlinks in every component, not only the final file.
+    // Otherwise a public-looking path can resolve inside /admin or /apps.
+    const segments = rel.split(sep);
+    let current = resolvedRoot;
+    for (let i = 0; i < segments.length; i++) {
+      current = join(current, segments[i]);
+      const stat = await lstat(current);
+      if (stat.isSymbolicLink()) return false;
+      if (i < segments.length - 1 && !stat.isDirectory()) return false;
+      if (i === segments.length - 1) {
+        if (expectedType === "file" && !stat.isFile()) return false;
+        if (expectedType === "directory" && !stat.isDirectory()) return false;
+      }
+    }
+    return (await realpath(current)) === current;
   } catch {
     return false;
   }
