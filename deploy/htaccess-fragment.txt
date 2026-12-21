@@ -6,6 +6,12 @@
 # configuration active ET qu'il est fusionné au bon endroit, APRÈS
 # les exclusions /admin et /apps et AVANT un catch-all existant.
 #
+# Exemple de collision CONFIRMÉE sur copie uniquement (adapter la liste exacte).
+# Ne jamais désactiver DirectorySlash globalement ni sur /admin ou /apps.
+# <If "%{REQUEST_URI} =~ m#^/service/foo/?$#">
+# DirectorySlash Off
+# </If>
+#
 # RewriteRule ^(?:admin|apps)(?:/|$) - [L,NC]
 # Canonicaliser uniquement les fichiers HTML publics réellement présents.
 # RewriteCond %{THE_REQUEST} \s/+(.+?)\.html(?:[\s?]) [NC]
@@ -16,7 +22,10 @@
 # RewriteRule ^ - [L]
 # Tester le fichier HTML adjacent AVANT de préserver les répertoires.
 # RewriteCond %{DOCUMENT_ROOT}/$1.html -f
-# RewriteRule ^([a-zA-Z0-9_-]+(?:/[a-zA-Z0-9_-]+)*)/?$ $1.html [L]
+# RewriteRule ^([a-zA-Z0-9_-]+(?:/[a-zA-Z0-9_-]+)*)/$ /$1 [R=301,L,NE]
+# RewriteCond %{REQUEST_URI} !/$
+# RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+# RewriteRule ^([a-zA-Z0-9_-]+(?:/[a-zA-Z0-9_-]+)*)$ $1.html [L]
 # RewriteCond %{REQUEST_FILENAME} -d
 # RewriteRule ^ - [L]
 #
