@@ -1,3 +1,20 @@
+## 26 décembre 2026 — issue #3, diagnostic de restauration hors ligne
+
+Le contrôle `npm run recovery:ready` examine désormais les deux variantes HTML.
+Un doublon exige une vérification du routage Apache. Un fichier inaccessible,
+lié ou sans titre valide ne peut plus être masqué par une autre variante.
+Les quatre nouveaux tests échouaient sur 206ac91f. Le build local du correctif
+et les 41 tests réussissent. Le contrôle de `dist/` refuse toujours la publication
+(code 1, seulement 4 des 17 routes historiques présentes).
+
+La [surveillance du 25 décembre](https://github.com/takatakca/ACTIONAVOCAT.CA/actions/runs/51835810354)
+a relevé 13 réponses 404. Le ticket reste ouvert. Aucune mutation de production.
+Obtenir les copies publiques isolées de la racine actuelle et de la sauvegarde
+antérieure au 25 novembre. Comparer les copies et tester le retour arrière
+avant toute restauration autorisée. Conserver noindex et ne pas publier dist/.
+
+Signé Codex, Écran 2, le 26 décembre 2026.
+
 ## 14 décembre 2026 — reprise flotte, 05 h 34 HNE
 
 Notes GitHub et journal Drive relus, main 99fd9b56 inchangé. Nouvelle surveillance LIVE [job 151572957285](https://github.com/takatakca/ACTIONAVOCAT.CA/actions/runs/49212457607/job/151572957285) à 05:34:33–35 HNE : 4/17 routes historiques HTTP 200, 13/17 404, zéro variante de récupération. [Job empreintes 151572964487](https://github.com/takatakca/ACTIONAVOCAT.CA/actions/runs/47661096754/job/151572964487) : blocage SEO confirmé par l'alerte, 1/7 octets identiques à l'ancien commit de référence a98b4a7e. Ne pas interpréter cet ancien référentiel comme le main courant.
